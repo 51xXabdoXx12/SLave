@@ -7,6 +7,9 @@
                 name="{=ssp_slave_nord_name}Unarmored Nord Slave"
                 culture="Culture.nord"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_sturgia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.nord_hirdmann" />
     </upgrade_targets>
@@ -30,6 +33,15 @@
                 culture="Culture.nord"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_nord" />
     </upgrade_targets>
@@ -50,6 +62,15 @@
                 culture="Culture.nord"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_nord" />
     </upgrade_targets>
@@ -70,6 +91,15 @@
                 culture="Culture.nord"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -86,6 +116,9 @@
                 name="{=ssp_slave_children_nord_name}Nord Slave Child"
                 culture="Culture.nord"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_nord" />
     </upgrade_targets>
@@ -105,6 +138,9 @@
                 name="{=ssp_slave_children_t2_nord_name}Nord Slave Youth"
                 culture="Culture.nord"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_nord" />
     </upgrade_targets>
@@ -124,6 +160,9 @@
                 name="{=ssp_slave_children_t3_nord_name}Nord Fledgling"
                 culture="Culture.nord"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />

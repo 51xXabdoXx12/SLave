@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <NPCCharacters>
 
   <!-- Slave System Plus - children slave upgrade trees (one tree per culture). Ordinary troop units, not heroes. -->
@@ -8,6 +8,9 @@
                 name="{=ssp_slave_children_empire_name}Imperial Slave Child"
                 culture="Culture.empire"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_empire" />
     </upgrade_targets>
@@ -27,6 +30,9 @@
                 name="{=ssp_slave_children_t2_empire_name}Imperial Slave Youth"
                 culture="Culture.empire"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_empire" />
     </upgrade_targets>
@@ -46,6 +52,9 @@
                 name="{=ssp_slave_children_t3_empire_name}Imperial Fledgling"
                 culture="Culture.empire"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -62,6 +71,9 @@
                 name="{=ssp_slave_children_vlandia_name}Vlandian Slave Child"
                 culture="Culture.vlandia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_vlandia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_vlandia" />
     </upgrade_targets>
@@ -81,6 +93,9 @@
                 name="{=ssp_slave_children_t2_vlandia_name}Vlandian Slave Youth"
                 culture="Culture.vlandia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_vlandia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_vlandia" />
     </upgrade_targets>
@@ -100,6 +115,9 @@
                 name="{=ssp_slave_children_t3_vlandia_name}Vlandian Fledgling"
                 culture="Culture.vlandia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_vlandia" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -116,6 +134,9 @@
                 name="{=ssp_slave_children_sturgia_name}Sturgian Slave Child"
                 culture="Culture.sturgia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_sturgia" />
     </upgrade_targets>
@@ -135,6 +156,9 @@
                 name="{=ssp_slave_children_t2_sturgia_name}Sturgian Slave Youth"
                 culture="Culture.sturgia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_sturgia" />
     </upgrade_targets>
@@ -154,6 +178,9 @@
                 name="{=ssp_slave_children_t3_sturgia_name}Sturgian Fledgling"
                 culture="Culture.sturgia"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_sturgia" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -170,6 +197,9 @@
                 name="{=ssp_slave_children_battania_name}Battanian Slave Child"
                 culture="Culture.battania"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_battania" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_battania" />
     </upgrade_targets>
@@ -189,6 +219,9 @@
                 name="{=ssp_slave_children_t2_battania_name}Battanian Slave Youth"
                 culture="Culture.battania"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_battania" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_battania" />
     </upgrade_targets>
@@ -208,6 +241,9 @@
                 name="{=ssp_slave_children_t3_battania_name}Battanian Fledgling"
                 culture="Culture.battania"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_battania" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -224,6 +260,9 @@
                 name="{=ssp_slave_children_aserai_name}Aserai Slave Child"
                 culture="Culture.aserai"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_aserai" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_aserai" />
     </upgrade_targets>
@@ -243,6 +282,9 @@
                 name="{=ssp_slave_children_t2_aserai_name}Aserai Slave Youth"
                 culture="Culture.aserai"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_aserai" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_aserai" />
     </upgrade_targets>
@@ -262,6 +304,9 @@
                 name="{=ssp_slave_children_t3_aserai_name}Aserai Fledgling"
                 culture="Culture.aserai"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_aserai" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -278,6 +323,9 @@
                 name="{=ssp_slave_children_khuzait_name}Khuzait Slave Child"
                 culture="Culture.khuzait"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_khuzait" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_khuzait" />
     </upgrade_targets>
@@ -297,6 +345,9 @@
                 name="{=ssp_slave_children_t2_khuzait_name}Khuzait Slave Youth"
                 culture="Culture.khuzait"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_khuzait" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_khuzait" />
     </upgrade_targets>
@@ -316,6 +367,9 @@
                 name="{=ssp_slave_children_t3_khuzait_name}Khuzait Fledgling"
                 culture="Culture.khuzait"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_khuzait" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />

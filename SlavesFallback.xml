@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <NPCCharacters>
 
   <!-- Slave System Plus - cultureless fallback slaves (men/women/children, 3 tiers each). Used only when the mod does not know a culture (e.g. kingdoms added by other mods). -->
@@ -8,6 +8,9 @@
                 name="{=ssp_slave_fallback_men_name}Slave"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_men_t2" />
     </upgrade_targets>
@@ -27,6 +30,9 @@
                 name="{=ssp_slave_fallback_men_t2_name}Skilled Slave"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_men_t3" />
     </upgrade_targets>
@@ -46,6 +52,9 @@
                 name="{=ssp_slave_fallback_men_t3_name}Veteran Slave"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -63,6 +72,15 @@
                 culture="Culture.neutral_culture"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t2" />
     </upgrade_targets>
@@ -83,6 +101,15 @@
                 culture="Culture.neutral_culture"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t3" />
     </upgrade_targets>
@@ -103,6 +130,15 @@
                 culture="Culture.neutral_culture"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -119,6 +155,9 @@
                 name="{=ssp_slave_fallback_children_name}Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t2" />
     </upgrade_targets>
@@ -138,6 +177,9 @@
                 name="{=ssp_slave_fallback_children_t2_name}Skilled Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t3" />
     </upgrade_targets>
@@ -157,6 +199,9 @@
                 name="{=ssp_slave_fallback_children_t3_name}Veteran Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townsman_child_empire" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
