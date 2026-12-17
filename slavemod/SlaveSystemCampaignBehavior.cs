@@ -3235,6 +3235,50 @@ namespace SlaveSystemPlus
         }
 
         /// <summary>
+        /// كل وحدات العبيد المتاحة لسوق هذه الثقافة: رجال/نساء/أطفال
+        /// الثقافة المعروفة، أو الثلاثة الاحتياطية إذا لم يتعرّف المود
+        /// على الثقافة (مثل ممالك أضافتها مودات أخرى).
+        /// </summary>
+        private static List<CharacterObject> GetAllMarketSlaveTroops(
+            CultureObject culture)
+        {
+            List<CharacterObject> troops =
+                new List<CharacterObject>();
+
+            bool cultureKnown = GetGeneratedSlaveTroop(culture) != null;
+
+            SlaveTroopCategory[] categories =
+            {
+                SlaveTroopCategory.Men,
+                SlaveTroopCategory.Women,
+                SlaveTroopCategory.Children
+            };
+
+            foreach (SlaveTroopCategory category in categories)
+            {
+                CharacterObject troop =
+                    GetCategorySlaveTroop(culture, category);
+
+                if (troop != null)
+                {
+                    troops.Add(troop);
+                    continue;
+                }
+
+                if (!cultureKnown)
+                {
+                    CharacterObject fallback =
+                        GetFallbackSlaveTroop(category);
+
+                    if (fallback != null)
+                        troops.Add(fallback);
+                }
+            }
+
+            return troops;
+        }
+
+        /// <summary>
         /// وحدة العبيد المرجعية للأسعار (ثابتة لا عشوائية): رجال الثقافة
         /// ثم رجال الوحدات الاحتياطية.
         /// </summary>
@@ -9342,8 +9386,7 @@ namespace SlaveSystemPlus
                 !entry.Key.IsHero);
 
             if (hasRegularTroops &&
-                (settlement.Culture == null ||
-                 GetGeneratedSlaveTroop(settlement.Culture) == null))
+                GetReferenceSlaveTroop(settlement.Culture) == null)
             {
                 Notify(T(
                     "SSP_SLAVE_CULTURE_TROOP_MISSING",
@@ -9858,7 +9901,7 @@ namespace SlaveSystemPlus
                         : null;
 
                 slaveCharacter =
-                    GetGeneratedSlaveTroop(settlementCulture);
+                    GetMarketSlaveTroop(settlementCulture);
 
                 if (slaveCharacter == null)
                     return null;
@@ -10062,31 +10105,39 @@ namespace SlaveSystemPlus
                 return cargo;
             }
 
-            CharacterObject slaveTroop =
-                GetGeneratedSlaveTroop(culture);
+            int remainingCapacity = NpcTraderMaxCargoPerCaravan;
 
-            if (!IsNpcMarketRestockCandidate(
-                    slaveTroop,
-                    culture))
+            // الحمولة تشمل الرجال/النساء/الأطفال المتاحين، بسقف القافلة.
+            foreach (CharacterObject slaveTroop in
+                     GetAllMarketSlaveTroops(culture))
             {
-                return cargo;
+                if (remainingCapacity <= 0)
+                    break;
+
+                if (!IsNpcMarketRestockCandidate(
+                        slaveTroop,
+                        culture))
+                {
+                    continue;
+                }
+
+                int availableCount =
+                    sourceRoster.GetTroopCount(slaveTroop);
+
+                if (availableCount <= 0)
+                    continue;
+
+                int maximumCount = Math.Min(
+                    remainingCapacity,
+                    availableCount);
+
+                int wantedCount = _random.Next(
+                    1,
+                    maximumCount + 1);
+
+                cargo.Add(slaveTroop, wantedCount);
+                remainingCapacity -= wantedCount;
             }
-
-            int availableCount =
-                sourceRoster.GetTroopCount(slaveTroop);
-
-            if (availableCount <= 0)
-                return cargo;
-
-            int maximumCount = Math.Min(
-                NpcTraderMaxCargoPerCaravan,
-                availableCount);
-
-            int wantedCount = _random.Next(
-                1,
-                maximumCount + 1);
-
-            cargo.Add(slaveTroop, wantedCount);
 
             return cargo;
         }
@@ -10347,7 +10398,7 @@ namespace SlaveSystemPlus
                 source.OwnerClan == null ||
                 source.OwnerClan.Kingdom == null ||
                 source.Culture == null ||
-                GetGeneratedSlaveTroop(source.Culture) == null)
+                GetReferenceSlaveTroop(source.Culture) == null)
             {
                 return;
             }
@@ -11242,14 +11293,15 @@ namespace SlaveSystemPlus
             List<CharacterObject> candidates =
                 new List<CharacterObject>();
 
-            CharacterObject slaveTroop =
-                GetGeneratedSlaveTroop(culture);
-
-            if (IsNpcMarketRestockCandidate(
-                    slaveTroop,
-                    culture))
+            foreach (CharacterObject slaveTroop in
+                     GetAllMarketSlaveTroops(culture))
             {
-                candidates.Add(slaveTroop);
+                if (IsNpcMarketRestockCandidate(
+                        slaveTroop,
+                        culture))
+                {
+                    candidates.Add(slaveTroop);
+                }
             }
 
             return candidates;
@@ -11320,25 +11372,30 @@ namespace SlaveSystemPlus
             if (candidates.Count == 0)
                 return;
 
-            // BuildNpcMarketCandidates يعيد نوعًا واحدًا فقط لكل ثقافة.
-            CharacterObject slaveTroop = candidates[0];
+            // لكل فئة (رجال/نساء/أطفال) هدف مستقل حتى تظهر جميعها
+            // في السوق بدل نوع واحد فقط.
+            int perCategoryMinimum = Math.Max(1, NpcMarketMinimumStock / 2);
+            int perCategoryMaximum = Math.Max(3, NpcMarketMaximumStock / 3);
 
-            int targetStock = _random.Next(
-                NpcMarketMinimumStock,
-                NpcMarketMaximumStock + 1);
-
-            int currentStock =
-                seller.Party.PrisonRoster.GetTroopCount(slaveTroop);
-
-            int missing = Math.Max(
-                0,
-                targetStock - currentStock);
-
-            if (missing > 0)
+            foreach (CharacterObject slaveTroop in candidates)
             {
-                seller.Party.PrisonRoster.AddToCounts(
-                    slaveTroop,
-                    missing);
+                int categoryTarget = _random.Next(
+                    perCategoryMinimum,
+                    perCategoryMaximum + 1);
+
+                int current =
+                    seller.Party.PrisonRoster.GetTroopCount(slaveTroop);
+
+                int missing = Math.Max(
+                    0,
+                    categoryTarget - current);
+
+                if (missing > 0)
+                {
+                    seller.Party.PrisonRoster.AddToCounts(
+                        slaveTroop,
+                        missing);
+                }
             }
 
             _lastNpcMarketRestockDayBySettlement[seller.StringId] =
