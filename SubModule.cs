@@ -34,6 +34,9 @@ namespace SlaveSystemPlus
                 _harmony.PatchAll();
                 SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "Harmony.PatchAll completed");
                 PartyScreenCrashLogger.Install(_harmony);
+                SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "before CheatPartyTroopFilterPatch.Install");
+                bool cheatFilterInstalled = CheatPartyTroopFilterPatch.Install(_harmony);
+                SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "cheat filter installed=" + cheatFilterInstalled);
             }
             catch (System.Exception exception)
             {
