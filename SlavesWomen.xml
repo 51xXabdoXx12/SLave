@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <NPCCharacters>
 
   <!-- Slave System Plus - women slave upgrade trees (one tree per culture). Tier 1 is the slave; tier 2-3 are the mod's own special tree. -->
@@ -9,6 +9,15 @@
                 culture="Culture.empire"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_empire" />
     </upgrade_targets>
@@ -29,6 +38,15 @@
                 culture="Culture.empire"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_empire" />
     </upgrade_targets>
@@ -49,6 +67,15 @@
                 culture="Culture.empire"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_empire" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -66,6 +93,15 @@
                 culture="Culture.vlandia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_vlandia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_vlandia" />
     </upgrade_targets>
@@ -86,6 +122,15 @@
                 culture="Culture.vlandia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_vlandia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_vlandia" />
     </upgrade_targets>
@@ -106,6 +151,15 @@
                 culture="Culture.vlandia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_vlandia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -123,6 +177,15 @@
                 culture="Culture.sturgia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_sturgia" />
     </upgrade_targets>
@@ -143,6 +206,15 @@
                 culture="Culture.sturgia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_sturgia" />
     </upgrade_targets>
@@ -163,6 +235,15 @@
                 culture="Culture.sturgia"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_sturgia" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -180,6 +261,15 @@
                 culture="Culture.battania"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_battania" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_battania" />
     </upgrade_targets>
@@ -200,6 +290,15 @@
                 culture="Culture.battania"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_battania" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_battania" />
     </upgrade_targets>
@@ -220,6 +319,15 @@
                 culture="Culture.battania"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_battania" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -237,6 +345,15 @@
                 culture="Culture.aserai"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_aserai" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_aserai" />
     </upgrade_targets>
@@ -257,6 +374,15 @@
                 culture="Culture.aserai"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_aserai" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_aserai" />
     </upgrade_targets>
@@ -277,6 +403,15 @@
                 culture="Culture.aserai"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_aserai" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
@@ -294,6 +429,15 @@
                 culture="Culture.khuzait"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_khuzait" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_khuzait" />
     </upgrade_targets>
@@ -314,6 +458,15 @@
                 culture="Culture.khuzait"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_khuzait" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_khuzait" />
     </upgrade_targets>
@@ -334,6 +487,15 @@
                 culture="Culture.khuzait"
                 is_female="true"
                 occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.townswoman_khuzait" />
+      <hair_tags>
+        <hair_tag name="Bobbed" />
+        <hair_tag name="RestingOnShoulders" />
+        <hair_tag name="ShoulderLengthTied" />
+        <hair_tag name="AboveShoulderLength" />
+      </hair_tags>
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
