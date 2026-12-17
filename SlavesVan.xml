@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+
+  <NPCCharacter id="ssp_slave_empire"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_empire_name}Imperial Slave"
+                culture="Culture.empire"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_empire" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.imperial_recruit" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_vlandia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_vlandia_name}Vlandian Slave"
+                culture="Culture.vlandia"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_vlandia" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.vlandia_recruit" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_sturgia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_sturgia_name}Sturgian Slave"
+                culture="Culture.sturgia"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_sturgia" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.sturgia_recruit" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_battania"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_battania_name}Battanian Slave"
+                culture="Culture.battania"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_battania" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.battania_volunteer" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_aserai"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_aserai_name}Aserai Slave"
+                culture="Culture.aserai"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_aserai" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.aserai_recruit" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_khuzait"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_khuzait_name}Khuzait Slave"
+                culture="Culture.khuzait"
+                occupation="Soldier">
+    <face>
+      <face_key_template value="BodyProperty.fighter_khuzait" />
+    </face>
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.khuzait_nomad" />
+    </upgrade_targets>
+<Equipments>
+  <EquipmentRoster civilian="false">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+
+  <EquipmentRoster civilian="true">
+    <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+  </EquipmentRoster>
+</Equipments>
+  </NPCCharacter>
+
+</NPCCharacters>
