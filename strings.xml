@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+      type="string">
+    <tags>
+        <tag language="English" />
+    </tags>
+
+    <strings>
+        <string id="SSP_MENU_YARD" text="The Slave Pens" />
+        <string id="SSP_MENU_WORKERS" text="Chattel" />
+        <string id="SSP_MENU_MARKET" text="Chattel Trade" />
+        <string id="SSP_YARD_CARRIER_GREETING" text="Your {SSP_YARD_CARRIER_COUNT} followers are safe, my lord. We are bound for {SSP_YARD_CARRIER_SETTLEMENT}, and the journey has gone well." />
+        <string id="SSP_YARD_CARRIER_ASK_DANGER" text="Did you meet any danger on the road?" />
+        <string id="SSP_YARD_CARRIER_DANGER_REPLY" text="A few outlaws came near, but our guards drove them off. Your followers are safe." />
+        <string id="SSP_YARD_CARRIER_ASK_SUPPLIES" text="How are they faring? Do you have enough supplies?" />
+        <string id="SSP_YARD_CARRIER_SUPPLIES_REPLY" text="We have enough provisions. They are weary from the road, but all are well." />
+        <string id="SSP_YARD_CARRIER_CONTINUE" text="Good work. Continue to {SSP_YARD_CARRIER_SETTLEMENT}; see that they arrive safely." />
+        <string id="SSP_YARD_CARRIER_CONTINUE_REPLY" text="As you command, my lord. We will make for the settlement and await your orders." />
+        <string id="SSP_OPT_REPORT" text="Read the pen ledger" />
+        <string id="SSP_OPT_WORKER_MENU" text="Manage the chattel" />
+        <string id="SSP_OPT_TRADE_MENU" text="Deal in captives" />
+        <string id="SSP_OPT_ENSLAVE_LORDS" text="Chain the captured lords" />
+        <string id="SSP_OPT_ENSLAVE_REGULARS" text="Chain the captured men-at-arms" />
+        <string id="SSP_OPT_WITHDRAW_WORKERS" text="Enlist slaves into your host" />
+        <string id="SSP_OPT_WITHDRAW_TO_PRISONERS" text="Take slaves along with your party" />
+        <string id="SSP_OPT_TALK_TO_LEADER" text="Parley with a captured lord" />
+        <string id="SSP_OPT_IMPROVE" text="Improve their lot ({SSP_CONDITION_COST} denars)" />
+        <string id="SSP_OPT_SELL_YARD_SLAVES" text="Sell slaves at market" />
+        <string id="SSP_OPT_LOCAL_NPC_MARKET" text="Visit the town's slave dealer" />
+        <string id="SSP_OPT_TRANSPORT_YARD_SLAVES" text="Send slaves to another settlement" />
+        <string id="SSP_OPT_BACK" text="Return to the city" />
+        <string id="SSP_OPT_BACK_TO_YARD" text="Back to the pens" />
+        <string id="SSP_OPT_MANAGE_YARD" text="Oversee the slave pens" />
+        <string id="SSP_LORD_TRANSFER_SELECT_TITLE" text="Assign captured lords" />
+        <string id="SSP_LORD_TRANSFER_SELECT_TEXT" text="Select captured lords currently held by you." />
+        <string id="SSP_PARTY_SCREEN_HERO_FILTERED" text="{COUNT} hero(es) were left out of this troop transfer screen. They remain where they are." />
+        <string id="SSP_YARD_CAPACITY_LIMIT" text="This settlement's slave yard has room for {REMAINING} more worker(s) (capacity {CAPACITY}). The selected amount was {REQUESTED}." />
+        <string id="SSP_YARD_CAPACITY_STATUS" text="Yard capacity: {CURRENT}/{MAXIMUM}" />
+        <string id="SSP_LEFT_LORDS" text="Captive lords: in your host and in the dungeon" />
+        <string id="SSP_LEFT_REGULARS" text="Captive men-at-arms: in your host and in the dungeon" />
+        <string id="SSP_RIGHT_ASSIGNED" text="Slaves bound to {SETTLEMENT}" />
+        <string id="SSP_CANCEL" text="Cancel" />
+        <string id="SSP_SELECT" text="Select" />
+        <string id="SSP_SELL_LEFT" text="Slaves in these pens" />
+        <string id="SSP_SELL_RIGHT" text="Marked for sale" />
+        <string id="SSP_WITHDRAW_LEFT" text="Slaves in these pens" />
+        <string id="SSP_WITHDRAW_RIGHT" text="Marked to join your host" />
+        <string id="SSP_WITHDRAW_TO_PRISONERS_RIGHT" text="Marked to march with your party" />
+        <string id="SSP_YARD_TRANSPORT_LEFT" text="Slaves in this yard" />
+        <string id="SSP_YARD_TRANSPORT_RIGHT" text="Selected for transport" />
+        <string id="SSP_OPT_YARD_CAPACITY" text="View slave yard capacity" />
+        <string id="SSP_YARD_CAPACITY_DETAILS" text="{SETTLEMENT} slave yard: {CURRENT}/{MAXIMUM}. Free space: {REMAINING}." />
+        <string id="SSP_YARD_TRANSPORT_NO_SPACE" text="No other owned settlement has enough free slave-yard space for {REQUESTED} slaves. Capacity depends on yard size and current occupants." />
+        <string id="SSP_OK" text="OK" />
+        <string id="SSP_NPC_MARKET_OPTION" text="Visit the town's slave dealer" />
+        <string id="SSP_NPC_MARKET_TITLE" text="Local Slave Market" />
+        <string id="SSP_NPC_MARKET_ACTION_TEXT" text="Choose whether to buy captives or sell prisoners to the local market." />
+        <string id="SSP_NPC_MARKET_BUY" text="Buy captives" />
+        <string id="SSP_NPC_MARKET_SELL" text="Sell prisoners" />
+        <string id="SSP_NPC_MARKET_SELL_TROOPS" text="Sell troops or prisoners" />
+        <string id="SSP_NPC_MARKET_EMPTY" text="No captives are offered here." />
+        <string id="SSP_NPC_MARKET_LEFT" text="Captives offered by the dealer" />
+        <string id="SSP_NPC_MARKET_RIGHT" text="Marked for purchase" />
+        <string id="SSP_NPC_MARKET_STOCK_CHANGED" text="Some of the chosen captives have already been taken." />
+        <string id="SSP_MOUNTED_SALE_BLOCKED" text="A selected troop cannot be sold through this market." />
+        <string id="SSP_NPC_MARKET_BOUGHT" text="Purchased {COUNT} captive(s)." />
+        <string id="SSP_NPC_MARKET_NO_DESTINATION" text="You hold no settlement. The captives remain in your keeping as prisoners." />
+
+        <string id="SSP_MOUNTED_TROOPS_RESTRICTED" text="Mounted troops are not eligible for this transaction." />
+        <string id="SSP_NPC_SELL_NO_ELIGIBLE_PRISONERS" text="You have no eligible prisoners to sell." />
+        <string id="SSP_NPC_SELL_NO_ELIGIBLE_PRISONERS_V2" text="You have no eligible prisoners to sell." />
+        <string id="SSP_NPC_SELL_NO_ELIGIBLE_TROOPS" text="You have no regular troops to sell." />
+        <string id="SSP_NPC_SELL_INVALID_SELECTION" text="One or more selected characters are no longer eligible for this sale." />
+        <string id="SSP_NPC_MARKET_INVALID_CHARACTER" text="This captive is not available in the local market." />
+
+        <string id="SSP_NPC_SELL_SOURCE_TITLE" text="Sell to the local trader" />
+        <string id="SSP_NPC_SELL_SOURCE_TEXT" text="Choose whether to sell regular troops from your party or prisoners." />
+        <string id="SSP_NPC_SELL_SOURCE_TROOPS" text="Sell troops from your party" />
+        <string id="SSP_NPC_SELL_SOURCE_PRISONERS" text="Sell prisoners" />
+        <string id="SSP_NPC_SELL_LEFT" text="Your prisoners" />
+        <string id="SSP_NPC_SELL_RIGHT" text="Selected to sell" />
+        <string id="SSP_NPC_SELL_COMPLETE" text="Sold {COUNT} prisoner(s) to the local market for {PRICE} denars." />
+
+        <string id="SSP_NPC_TROOPS_SELL_LEFT" text="Troops in your party" />
+        <string id="SSP_NPC_TROOPS_SELL_RIGHT" text="Selected to sell" />
+        <string id="SSP_NPC_TROOP_SELL_STOCK_CHANGED" text="The sale could not be completed because party troop stock changed." />
+        <string id="SSP_NPC_TROOP_SELL_COMPLETE" text="Sold {COUNT} troop(s) to the local market for {PRICE} denars." />
+
+        <string id="SSP_SLAVE_CULTURE_TROOP_MISSING" text="The slave unit for this settlement's culture is not registered." />
+        <string id="SSP_ENSLAVE_INVALID_CHARACTER" text="One or more selected prisoners cannot be enslaved." />
+
+        <string id="SSP_NPC_PURCHASE_OUTCOME_TITLE" text="Captives purchased" />
+        <string id="SSP_NPC_PURCHASE_OUTCOME_TEXT" text="What shall be done with the {COUNT} captive(s) you bought?" />
+        <string id="SSP_NPC_TRANSFER_NOW" text="Send them to one of your settlements" />
+        <string id="SSP_NPC_KEEP_PRISONERS" text="Keep them with me" />
+        <string id="SSP_NPC_KEPT_AS_PRISONERS" text="The captives ride with your party." />
+        <string id="SSP_NPC_DESTINATION_TITLE" text="Choose a settlement" />
+        <string id="SSP_NPC_DESTINATION_TEXT" text="Select a settlement held by your clan." />
+        <string id="SSP_NPC_DESTINATION_USE" text="Choose" />
+        <string id="SSP_AUTONOMOUS_TRADER_BOUGHT" text="Purchased {COUNT} slave(s) from the caravan for {PRICE} denars." />
+        <string id="SSP_NPC_SELL_NO_PRISONERS" text="You have no prisoners to sell." />
+
+        <string id="SSP_SLAVE_KING_RECRUIT_SUCCESS" text="{HERO} is now your companion. {SUCCESSOR} rules {KINGDOM}." />
+        <string id="SSP_NPC_LOCAL_ENSLAVED" text="Chained {COUNT} purchased captive(s) in the pens of {SETTLEMENT}." />
+        <string id="SSP_NPC_TRANSPORT_COMPLETE" text="Delivered {COUNT} captive(s) to {SETTLEMENT}." />
+        <string id="SSP_NPC_TRANSPORT_FAILED" text="A carrier could not be hired. The captives remain prisoners." />
+        <string id="SSP_TRANSPORT_TIER_NOT_SET" text="No transport fee is set for one of these ranks. The captives remain prisoners." />
+        <string id="SSP_TRANSPORT_NOT_ENOUGH_GOLD" text="Not enough denars for the journey. You need {PRICE}. The captives remain prisoners." />
+        <string id="SSP_TRANSPORT_PRICE_CHANGED" text="The transport price changed. Please choose the formation again." />
+        <string id="SSP_TRANSPORT_NO_FORMATIONS" text="No suitable escort formations are available." />
+        <string id="SSP_TRANSPORT_FORMATION_LIGHT" text="Light Escort" />
+        <string id="SSP_TRANSPORT_FORMATION_STANDARD" text="Armed Escort" />
+        <string id="SSP_TRANSPORT_FORMATION_HEAVY" text="Heavy Escort" />
+        <string id="SSP_TRANSPORT_FORMATION_LINE" text="{FORMATION} — {COUNT} x {GUARD} (Tier {TIER}) — transport: {PRICE} denars" />
+        <string id="SSP_TRANSPORT_FORMATION_TITLE" text="Choose a carrier escort" />
+        <string id="SSP_TRANSPORT_FORMATION_TEXT" text="Choose the strength of the escort and review its transport price." />
+
+        <string id="SSP_NO_MATCHING_PRISONERS" text="No prisoners match this transfer." />
+        <string id="SSP_NOT_ENOUGH_GOLD" text="Not enough denars. You need {PRICE}." />
+        <string id="SSP_SETTLEMENT_LOST" text="Your clan no longer holds this settlement." />
+        <string id="SSP_PRISONERS_UNAVAILABLE" text="The chosen prisoners are no longer here." />
+        <string id="SSP_ENSLAVED_COUNT" text="{COUNT} prisoner(s) were chained in the pens of {SETTLEMENT}." />
+
+        <string id="SSP_WITHDRAW_STOCK_CHANGED" text="Some chosen slaves are no longer available." />
+        <string id="SSP_WITHDRAW_COMPLETE" text="{COUNT} slave(s) enlisted in your host." />
+        <string id="SSP_WITHDRAW_TO_PRISONERS_COMPLETE" text="{COUNT} slave(s) now ride with your party." />
+        <string id="SSP_SELL_STOCK_CHANGED" text="Some chosen slaves are no longer available." />
+        <string id="SSP_YARD_SALE_COMPLETE" text="Sold {COUNT} captive(s)." />
+
+        <string id="SSP_LEADER_SELECT_TITLE" text="Choose a lord" />
+        <string id="SSP_LEADER_SELECT_TEXT" text="Choose a captured lord to parley with." />
+        <string id="SSP_LEADER_NOT_AVAILABLE" text="That lord is no longer here." />
+        <string id="SSP_LEADER_CONVERSATION_FAILED" text="The lord refuses to parley." />
+
+        <string id="SSP_LORD_RANSOM_GREETING" text="You hold me prisoner. I seek a chance to purchase my freedom." />
+        <string id="SSP_LORD_RANSOM_OFFER" text="Pay {SSP_LORD_RANSOM_PRICE} denars, and I will release you." />
+        <string id="SSP_SLAVE_LEADER_RANSOM_OFFER" text="Pay {SSP_LORD_RANSOM_PRICE} denars, and I will set you free." />
+        <string id="SSP_LORD_RANSOM_DECLINE" text="No ransom. You will remain my prisoner." />
+        <string id="SSP_LORD_RANSOM_PAID" text="{HERO} paid {PRICE} denars and was released." />
+        <string id="SSP_LORD_RANSOM_FAILED" text="The ransom could not be completed." />
+
+        <string id="SSP_SLAVE_FREEDOM_TOGGLE" text="Allow automatic slave freedom purchases: {SSP_SLAVE_FREEDOM_STATE}" />
+        <string id="SSP_SLAVE_FREEDOM_ON" text="Allowed" />
+        <string id="SSP_SLAVE_FREEDOM_OFF" text="Prevented" />
+        <string id="SSP_SLAVE_FREEDOM_TOGGLED" text="Automatic freedom purchases are now {STATE}." />
+        <string id="SSP_SLAVE_FREEDOM_RELEASED" text="{NAME} saved enough to buy their freedom ({PRICE} denars)." />
+
+        <string id="SSP_SLAVE_LEADER_START" text="You have enslaved me. What more do you want of me?" />
+        <string id="SSP_SLAVE_LEADER_OFFER" text="Swear service to me, and I will grant you a place beneath my banner." />
+        <string id="SSP_SLAVE_LEADER_END" text="That is all for now." />
+        <string id="SSP_SLAVE_PERSUASION_UNAVAILABLE" text="We cannot discuss that right now." />
+        <string id="SSP_SLAVE_PERSUASION_BEGIN" text="You have enslaved me. Why should I trust you? Give me a reason to serve you." />
+
+        <string id="SSP_SLAVE_PERSUASION_ARG_01" text="A lord of your standing should not languish in these pens." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_02" text="You have endured the chains. Put that resolve to use in my service." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_03" text="Swear service to me, and let your deeds earn you a place beneath my banner." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_04" text="Serve me willingly, and I will free you from these chains." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_05" text="Your skill is worth more than the iron upon you." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_06" text="A lord should choose his own road, not be led by a master." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_07" text="Serve beside my men, and you will have allies rather than jailers." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_08" text="There is glory and gold to be won in my service." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_09" text="Your past need not decide what you become." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_10" text="Your knowledge could protect my people and strengthen my realm." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_11" text="Those in my service will judge you by your deeds from this day on." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_12" text="Your captors have no claim upon your honor." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_13" text="Come. There is a place for you in my service." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_14" text="You have lived this long by seizing your chances. Seize this one." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_15" text="Give me your oath, and I will offer you a new beginning." />
+        <string id="SSP_SLAVE_PERSUASION_ARG_16" text="Choose your own path. Serve under my banner." />
+
+        <string id="SSP_SLAVE_PERSUASION_GIVE_UP" text="I have nothing more to say." />
+        <string id="SSP_SLAVE_PERSUASION_GIVE_UP_ANSWER" text="Then we are done." />
+        <string id="SSP_SLAVE_PERSUASION_REACT_CRIT_SUCCESS" text="I cannot argue with that." />
+        <string id="SSP_SLAVE_PERSUASION_REACT_SUCCESS" text="Perhaps there is truth in what you say." />
+        <string id="SSP_SLAVE_PERSUASION_REACT_CRIT_FAIL" text="No. I have heard enough." />
+        <string id="SSP_SLAVE_PERSUASION_REACT_FAIL" text="I am not convinced." />
+        <string id="SSP_SLAVE_PERSUASION_SUCCESS" text="Very well. I will serve under your banner." />
+        <string id="SSP_SLAVE_PERSUASION_FAILED" text="No. You have not convinced me." />
+        <string id="SSP_SLAVE_PERSUASION_CONTINUE" text="I am listening. What else do you have to say?" />
+        <string id="SSP_SLAVE_PERSUASION_MODEL_UNAVAILABLE" text="Slave-leader persuasion is unavailable with the current persuasion model." />
+        <string id="SSP_SLAVE_PERSUASION_USED" text="You have already used this argument." />
+        <string id="SSP_SLAVE_PERSUASION_START_FAILED" text="The persuasion attempt could not be started." />
+        <string id="SSP_SLAVE_RECRUIT_FAILED" text="The lord could not be persuaded to enter your service." />
+        <string id="SSP_SLAVE_RECRUIT_SUCCESS" text="{HERO} has entered your service." />
+
+        <string id="SSP_REPORT_TITLE" text="Slave Pens Ledger — {SETTLEMENT}" />
+        <string id="SSP_REPORT_EMPTY" text="No slaves labor in these pens." />
+        <string id="SSP_REPORT_COUNT" text="Slaves: {COUNT}" />
+        <string id="SSP_REPORT_TOTAL_SAVINGS" text="Saved toward freedom: {VALUE} denars" />
+        <string id="SSP_REPORT_SPIRIT" text="Average spirit: {VALUE}/100" />
+        <string id="SSP_REPORT_FEAR" text="Average fear: {VALUE}/100" />
+        <string id="SSP_REPORT_LOYALTY" text="Average loyalty: {VALUE}/100" />
+        <string id="SSP_REPORT_RECORDS" text="Individual records:" />
+        <string id="SSP_REPORT_ROW" text="{NAME} | Spirit {SPIRIT} | Fear {FEAR} | Loyalty {LOYALTY} | Saved {SAVINGS} denars" />
+        <string id="SSP_CLOSE" text="Close" />
+
+        <string id="SSP_DESTINATION_SETTLEMENT_LABEL" text="{SETTLEMENT} ({TYPE})" />
+        <string id="SSP_SETTLEMENT_TYPE_TOWN" text="Town" />
+        <string id="SSP_SETTLEMENT_TYPE_CASTLE" text="Castle" />
+        <string id="SSP_SETTLEMENT_TYPE_VILLAGE" text="Village" />
+        <string id="SSP_SETTLEMENT_TYPE_OTHER" text="Settlement" />
+        <string id="SSP_WORKERS_FREED" text="{COUNT} slave(s) were set free when {SETTLEMENT} changed hands." />
+        <string id="SSP_WORKER_DIED" text="A slave died in {SETTLEMENT}. {COUNT} remain." />
+        <string id="SSP_INCOME_LABEL" text="Slave Yard Income — {SETTLEMENT}" />
+
+        <string id="SSP_YARD_TRANSPORT_NO_DESTINATION" text="You own no other settlement that can receive these slaves." />
+        <string id="SSP_YARD_TRANSPORT_DESTINATION_TITLE" text="Choose a destination" />
+        <string id="SSP_YARD_TRANSPORT_DESTINATION_TEXT" text="Choose one settlement you own." />
+        <string id="SSP_YARD_TRANSPORT_STOCK_CHANGED" text="Some selected slaves are no longer available in this yard." />
+        <string id="SSP_YARD_TRANSPORT_FAILED" text="A carrier could not be hired. The slaves remain in their yard." />
+        <string id="SSP_YARD_TRANSPORT_COMPLETE" text="Delivered {COUNT} slave(s) to the yard in {SETTLEMENT}." />
+        <string id="SSP_YARD_TRANSPORT_PARTY" text="Slave Carrier" />
+        <string id="SSP_YARD_CARRIER_GREETING" text="We carry {SSP_YARD_CARRIER_COUNT} slaves toward {SSP_YARD_CARRIER_SETTLEMENT}." />
+        <string id="SSP_YARD_CARRIER_TAKE" text="I'll take them." />
+        <string id="SSP_YARD_CARRIER_CONTINUE" text="Continue to the settlement." />
+
+        <string id="SSP_NPC_CARRIER_NAME" text="Captive Carrier" />
+        <string id="SSP_NPC_CARRIER_GREETING" text="My lord, we bear {COUNT} slaves toward {SETTLEMENT}. How shall we proceed?" />
+        <string id="SSP_NPC_CARRIER_TAKE" text="I'll take them." />
+        <string id="SSP_NPC_CARRIER_REFUND" text="Turn back to the trader. I request a refund." />
+        <string id="SSP_NPC_CARRIER_LEAVE" text="Carry on to {SETTLEMENT}; I shall not interfere." />
+        <string id="SSP_NPC_CARRIER_BATTLE_THANKS" text="Thank you for coming to our aid, my lord. We will continue our journey now." />
+
+        <string id="SSP_NPC_REFUND_READY" text="The slaves have been returned to the trader. {PRICE} denars are ready to collect from a town, castle, or village menu." />
+        <string id="SSP_NPC_REFUND_CLAIM" text="Collect refund ({PRICE} denars)" />
+        <string id="SSP_NPC_REFUND_CLAIMED" text="Collected {PRICE} denars in refunds." />
+
+        <string id="SSP_AUTONOMOUS_TRADER_GREETING" text="Our caravan bears {COUNT} slaves to {SETTLEMENT}. Have you business?" />
+        <string id="SSP_AUTONOMOUS_TRADER_BUY" text="I will buy slaves from your cargo." />
+        <string id="SSP_AUTONOMOUS_TRADER_DEMAND" text="Hand over your slaves, or your realm shall answer for it." />
+        <string id="SSP_AUTONOMOUS_TRADER_REFUSAL" text="We bow to no threat. If you press this claim, you declare war." />
+        <string id="SSP_AUTONOMOUS_TRADER_CONFIRM_WAR" text="I understand. I declare war on your realm." />
+        <string id="SSP_AUTONOMOUS_TRADER_WITHDRAW" text="I withdraw my threat. Leave in peace." />
+        <string id="SSP_AUTONOMOUS_TRADER_LEAVE" text="Ride on. We have no quarrel." />
+        <string id="SSP_AUTONOMOUS_TRADER_LEFT" text="Slaves aboard the caravan" />
+        <string id="SSP_AUTONOMOUS_TRADER_RIGHT" text="Selected for purchase" />
+        <string id="SSP_AUTONOMOUS_TRADER_STOCK_CHANGED" text="Some selected slaves are no longer available." />
+        <string id="SSP_AUTONOMOUS_TRADER_BOUGHT" text="Purchased {COUNT} slave(s) from the caravan." />
+        <string id="SSP_NPC_SLAVE_TRADER_PARTY" text="Slave Trader's Caravan" />
+
+        <string id="SSP_MARKET_ROW_PRICE_HERO" text="{PRICE} denars — {NAME}" />
+        <string id="SSP_MARKET_ROW_PRICE_TROOP" text="{PRICE} denars each — {NAME}" />
+        <string id="SSP_MARKET_GENERIC" text="the market" />
+
+        <string id="SSP_NPC_SELL_STOCK_CHANGED" text="Some selected prisoners are no longer available." />
+  
+    <!-- ===== Added: NPC name keys ===== -->
+    <string id="ssp_slave_empire_name" text="Imperial Slave" />
+    <string id="ssp_slave_vlandia_name" text="Vlandian Slave" />
+    <string id="ssp_slave_sturgia_name" text="Sturgian Slave" />
+    <string id="ssp_slave_battania_name" text="Battanian Slave" />
+    <string id="ssp_slave_aserai_name" text="Aserai Slave" />
+    <string id="ssp_slave_khuzait_name" text="Khuzait Slave" />
+    <string id="ssp_slave_nord_name" text="Nord Slave" />
+
+    <!-- ===== Added: women slave names (per culture) ===== -->
+    <string id="ssp_slave_women_empire_name" text="Imperial Slave Woman" />
+    <string id="ssp_slave_women_t2_empire_name" text="Imperial Freedwoman" />
+    <string id="ssp_slave_women_t3_empire_name" text="Imperial Woman-at-Arms" />
+    <string id="ssp_slave_women_vlandia_name" text="Vlandian Slave Woman" />
+    <string id="ssp_slave_women_t2_vlandia_name" text="Vlandian Freedwoman" />
+    <string id="ssp_slave_women_t3_vlandia_name" text="Vlandian Woman-at-Arms" />
+    <string id="ssp_slave_women_sturgia_name" text="Sturgian Slave Woman" />
+    <string id="ssp_slave_women_t2_sturgia_name" text="Sturgian Freedwoman" />
+    <string id="ssp_slave_women_t3_sturgia_name" text="Sturgian Woman-at-Arms" />
+    <string id="ssp_slave_women_battania_name" text="Battanian Slave Woman" />
+    <string id="ssp_slave_women_t2_battania_name" text="Battanian Freedwoman" />
+    <string id="ssp_slave_women_t3_battania_name" text="Battanian Woman-at-Arms" />
+    <string id="ssp_slave_women_aserai_name" text="Aserai Slave Woman" />
+    <string id="ssp_slave_women_t2_aserai_name" text="Aserai Freedwoman" />
+    <string id="ssp_slave_women_t3_aserai_name" text="Aserai Woman-at-Arms" />
+    <string id="ssp_slave_women_khuzait_name" text="Khuzait Slave Woman" />
+    <string id="ssp_slave_women_t2_khuzait_name" text="Khuzait Freedwoman" />
+    <string id="ssp_slave_women_t3_khuzait_name" text="Khuzait Woman-at-Arms" />
+    <string id="ssp_slave_women_nord_name" text="Nord Slave Woman" />
+    <string id="ssp_slave_women_t2_nord_name" text="Nord Freedwoman" />
+    <string id="ssp_slave_women_t3_nord_name" text="Nord Woman-at-Arms" />
+
+    <!-- ===== Added: children slave names (per culture) ===== -->
+    <string id="ssp_slave_children_empire_name" text="Imperial Slave Child" />
+    <string id="ssp_slave_children_t2_empire_name" text="Imperial Slave Youth" />
+    <string id="ssp_slave_children_t3_empire_name" text="Imperial Fledgling" />
+    <string id="ssp_slave_children_vlandia_name" text="Vlandian Slave Child" />
+    <string id="ssp_slave_children_t2_vlandia_name" text="Vlandian Slave Youth" />
+    <string id="ssp_slave_children_t3_vlandia_name" text="Vlandian Fledgling" />
+    <string id="ssp_slave_children_sturgia_name" text="Sturgian Slave Child" />
+    <string id="ssp_slave_children_t2_sturgia_name" text="Sturgian Slave Youth" />
+    <string id="ssp_slave_children_t3_sturgia_name" text="Sturgian Fledgling" />
+    <string id="ssp_slave_children_battania_name" text="Battanian Slave Child" />
+    <string id="ssp_slave_children_t2_battania_name" text="Battanian Slave Youth" />
+    <string id="ssp_slave_children_t3_battania_name" text="Battanian Fledgling" />
+    <string id="ssp_slave_children_aserai_name" text="Aserai Slave Child" />
+    <string id="ssp_slave_children_t2_aserai_name" text="Aserai Slave Youth" />
+    <string id="ssp_slave_children_t3_aserai_name" text="Aserai Fledgling" />
+    <string id="ssp_slave_children_khuzait_name" text="Khuzait Slave Child" />
+    <string id="ssp_slave_children_t2_khuzait_name" text="Khuzait Slave Youth" />
+    <string id="ssp_slave_children_t3_khuzait_name" text="Khuzait Fledgling" />
+    <string id="ssp_slave_children_nord_name" text="Nord Slave Child" />
+    <string id="ssp_slave_children_t2_nord_name" text="Nord Slave Youth" />
+    <string id="ssp_slave_children_t3_nord_name" text="Nord Fledgling" />
+
+    <!-- ===== Added: cultureless fallback slave names ===== -->
+    <string id="ssp_slave_fallback_men_name" text="Slave" />
+    <string id="ssp_slave_fallback_men_t2_name" text="Skilled Slave" />
+    <string id="ssp_slave_fallback_men_t3_name" text="Veteran Slave" />
+    <string id="ssp_slave_fallback_women_name" text="Slave Woman" />
+    <string id="ssp_slave_fallback_women_t2_name" text="Skilled Slave Woman" />
+    <string id="ssp_slave_fallback_women_t3_name" text="Veteran Slave Woman" />
+    <string id="ssp_slave_fallback_children_name" text="Slave Child" />
+    <string id="ssp_slave_fallback_children_t2_name" text="Skilled Slave Child" />
+    <string id="ssp_slave_fallback_children_t3_name" text="Veteran Slave Child" />
+
+    <!-- ===== Added: rank-based dialogue keys ===== -->
+    <string id="SSP_LORD_RANSOM_GREETING_RULER" text="Even a king may be held in chains. Name your price - my freedom is worth a crown's ransom." />
+    <string id="SSP_LORD_RANSOM_GREETING_ROYAL" text="Blood royal does not languish in a cell. Let us speak of a ransom befitting my house." />
+    <string id="SSP_LORD_RANSOM_GREETING_CLAN" text="My clan will pay well to see its leader free. Hear my offer." />
+    <string id="SSP_SLAVE_LEADER_START_RULER" text="You hold a king in bondage. Speak your mind - but crowns do not break easily." />
+    <string id="SSP_SLAVE_LEADER_START_ROYAL" text="I am blood of the royal house. Do not expect me to bend like a common lord." />
+    <string id="SSP_SLAVE_LEADER_START_CLAN" text="I am the head of my clan. Whatever you intend, speak plainly." />
+    <string id="SSP_SLAVE_LEADER_OFFER_RULER" text="Swear service to me. A king beneath my banner will find honor, not a chain." />
+    <string id="SSP_SLAVE_LEADER_OFFER_ROYAL" text="Join me, and your royal blood will stand honored at my side - not shamed in a yard." />
+    <string id="SSP_SLAVE_LEADER_OFFER_CLAN" text="Swear your service - and your clan's respect - and I will grant you a place beneath my banner." />
+    <string id="SSP_SLAVE_PERSUASION_BEGIN_RULER" text="A king does not trade his crown for chains. If you would have me serve, give me a reason worthy of a king." />
+    <string id="SSP_SLAVE_PERSUASION_BEGIN_ROYAL" text="My blood has ruled for generations. One word from you must outweigh all of that - try." />
+    <string id="SSP_SLAVE_PERSUASION_BEGIN_CLAN" text="My clan watches my choice. Give me a reason to swear to you that I will not regret." />
+    <string id="SSP_SLAVE_PERSUASION_SUCCESS_RULER" text="So be it. A king's word, once given, is iron. I will serve." />
+    <string id="SSP_SLAVE_PERSUASION_SUCCESS_ROYAL" text="Then it is decided. My blood will not shame your banner." />
+    <string id="SSP_SLAVE_PERSUASION_SUCCESS_CLAN" text="Then it is settled. My clan and I are yours to command." />
+  </strings>
+</base>

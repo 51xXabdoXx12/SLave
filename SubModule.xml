@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Slave System Plus" />
+  <Id value="SlaveSystemPlus" />
+  <Version value="v1.0.0" />
+  <SingleplayerModule value="true" />
+  <MultiplayerModule value="false" />
+
+
+
+  <SubModules>
+    <SubModule>
+      <Name value="SlaveSystemPlus" />
+      <DLLName value="SlaveSystemPlus.dll" />
+      <SubModuleClassType
+        value="SlaveSystemPlus.SubModule" />
+      <Tags />
+    </SubModule>
+  </SubModules>
+
+  <Xmls>
+    <XmlNode>
+        <XmlName id="NPCCharacters" path="SlavesVan" />
+        <IncludedGameTypes>
+            <GameType value="Campaign" />
+            <GameType value="CampaignStoryMode" />
+        </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+        <XmlName id="NPCCharacters" path="Slavenord" />
+        <IncludedGameTypes>
+            <GameType value="Campaign" />
+            <GameType value="CampaignStoryMode" />
+        </IncludedGameTypes>
+    </XmlNode>
+    <!-- ===== Added: women / children / fallback slave troops ===== -->
+    <XmlNode>
+        <XmlName id="NPCCharacters" path="SlavesWomen" />
+        <IncludedGameTypes>
+            <GameType value="Campaign" />
+            <GameType value="CampaignStoryMode" />
+        </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+        <XmlName id="NPCCharacters" path="SlavesChildren" />
+        <IncludedGameTypes>
+            <GameType value="Campaign" />
+            <GameType value="CampaignStoryMode" />
+        </IncludedGameTypes>
+    </XmlNode>
+    <XmlNode>
+        <XmlName id="NPCCharacters" path="SlavesFallback" />
+        <IncludedGameTypes>
+            <GameType value="Campaign" />
+            <GameType value="CampaignStoryMode" />
+        </IncludedGameTypes>
+    </XmlNode>
+</Xmls>
+</Module>
