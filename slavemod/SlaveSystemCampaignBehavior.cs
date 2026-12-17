@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using SlaveSystemPlus;
 using System;
 using System.Collections;
@@ -225,7 +225,7 @@ namespace SlaveSystemPlus
             CharacterObject character)
         {
             // استثناء وحدة العبد الخاصة: غير راكبة ومطابقة لثقافتها.
-            if (IsGeneratedSlaveTroop(character))
+            if (IsSlaveSystemTroop(character))
                 return true;
 
             if (character == null ||
@@ -246,7 +246,7 @@ namespace SlaveSystemPlus
         private static bool IsNpcMarketRestockCandidate(
             CharacterObject character)
         {
-            return IsGeneratedSlaveTroop(character) &&
+            return IsSlaveSystemTroop(character) &&
                    HasDisplayableNpcMarketName(character);
         }
 
@@ -254,13 +254,25 @@ namespace SlaveSystemPlus
             CharacterObject character,
             CultureObject culture)
         {
-            return culture != null &&
-                   IsNpcMarketRestockCandidate(character) &&
-                   character.Culture != null &&
-                   string.Equals(
-                       character.Culture.StringId,
-                       culture.StringId,
-                       StringComparison.Ordinal);
+            if (culture == null ||
+                !IsNpcMarketRestockCandidate(character) ||
+                character.Culture == null)
+            {
+                return false;
+            }
+
+            if (string.Equals(
+                    character.Culture.StringId,
+                    culture.StringId,
+                    StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            // الوحدات الاحتياطية بدون ثقافة تُستخدم فقط عندما لا يتعرف
+            // المود على ثقافة السوق (مثل ممالك أضافتها مودات أخرى).
+            return IsFallbackSlaveTroop(character) &&
+                   GetGeneratedSlaveTroop(culture) == null;
         }
 
         private static TextObject MountedTroopRestrictionText()
@@ -1938,9 +1950,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                seller.Culture != null
-                    ? GetGeneratedSlaveTroop(seller.Culture)
-                    : null;
+                GetMarketSlaveTroop(seller.Culture);
 
             TroopRoster available =
                 TroopRoster.CreateDummyTroopRoster();
@@ -2009,7 +2019,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(seller.Culture);
+                GetMarketSlaveTroop(seller.Culture);
 
             if (marketSlave == null)
             {
@@ -2544,11 +2554,38 @@ namespace SlaveSystemPlus
                 6);
 
             starter.AddDialogLine(
+                "ssp_lord_ransom_greeting_ruler",
+                "start",
+                "ssp_lord_ransom_options",
+                "{=SSP_LORD_RANSOM_GREETING_RULER}Even a king may be held in chains. Name your price - my freedom is worth a crown's ransom.",
+                () => IsCurrentCapturedLordRank(LordRank.Ruler),
+                null,
+                DialoguePriority + 20);
+
+            starter.AddDialogLine(
+                "ssp_lord_ransom_greeting_royal",
+                "start",
+                "ssp_lord_ransom_options",
+                "{=SSP_LORD_RANSOM_GREETING_ROYAL}Blood royal does not languish in a cell. Let us speak of a ransom befitting my house.",
+                () => IsCurrentCapturedLordRank(LordRank.RoyalFamily),
+                null,
+                DialoguePriority + 20);
+
+            starter.AddDialogLine(
+                "ssp_lord_ransom_greeting_clan",
+                "start",
+                "ssp_lord_ransom_options",
+                "{=SSP_LORD_RANSOM_GREETING_CLAN}My clan will pay well to see its leader free. Hear my offer.",
+                () => IsCurrentCapturedLordRank(LordRank.ClanLeader),
+                null,
+                DialoguePriority + 20);
+
+            starter.AddDialogLine(
                 "ssp_lord_ransom_greeting",
                 "start",
                 "ssp_lord_ransom_options",
                 "{=SSP_LORD_RANSOM_GREETING}You hold me prisoner. I seek a chance to purchase my freedom.",
-                IsCurrentCapturedLordForRansom,
+                () => IsCurrentCapturedLordRank(LordRank.RegularLord),
                 null,
                 DialoguePriority + 20);
 
@@ -2571,12 +2608,69 @@ namespace SlaveSystemPlus
                 DialoguePriority + 20);
 
             starter.AddDialogLine(
+                "ssp_slave_leader_start_ruler",
+                "start",
+                "ssp_slave_leader_options",
+                "{=SSP_SLAVE_LEADER_START_RULER}You hold a king in bondage. Speak your mind - but crowns do not break easily.",
+                () => IsCurrentSlaveLeaderRank(LordRank.Ruler),
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_leader_start_royal",
+                "start",
+                "ssp_slave_leader_options",
+                "{=SSP_SLAVE_LEADER_START_ROYAL}I am blood of the royal house. Do not expect me to bend like a common lord.",
+                () => IsCurrentSlaveLeaderRank(LordRank.RoyalFamily),
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_leader_start_clan",
+                "start",
+                "ssp_slave_leader_options",
+                "{=SSP_SLAVE_LEADER_START_CLAN}I am the head of my clan. Whatever you intend, speak plainly.",
+                () => IsCurrentSlaveLeaderRank(LordRank.ClanLeader),
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
                 "ssp_slave_leader_start",
                 "start",
                 "ssp_slave_leader_options",
                 "{=SSP_SLAVE_LEADER_START}You have enslaved me. What more do you want of me?",
-                IsCurrentSlaveLeader,
+                () => IsCurrentSlaveLeaderRank(LordRank.RegularLord),
                 null,
+                DialoguePriority);
+
+            starter.AddPlayerLine(
+                "ssp_slave_leader_offer_ruler",
+                "ssp_slave_leader_options",
+                "ssp_slave_persuasion_begin",
+                "{=SSP_SLAVE_LEADER_OFFER_RULER}Swear service to me. A king beneath my banner will find honor, not a chain.",
+                () => CanOfferSlaveLeaderRecruitment() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.Ruler,
+                StartSlaveLeaderPersuasion,
+                DialoguePriority);
+
+            starter.AddPlayerLine(
+                "ssp_slave_leader_offer_royal",
+                "ssp_slave_leader_options",
+                "ssp_slave_persuasion_begin",
+                "{=SSP_SLAVE_LEADER_OFFER_ROYAL}Join me, and your royal blood will stand honored at my side - not shamed in a yard.",
+                () => CanOfferSlaveLeaderRecruitment() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RoyalFamily,
+                StartSlaveLeaderPersuasion,
+                DialoguePriority);
+
+            starter.AddPlayerLine(
+                "ssp_slave_leader_offer_clan",
+                "ssp_slave_leader_options",
+                "ssp_slave_persuasion_begin",
+                "{=SSP_SLAVE_LEADER_OFFER_CLAN}Swear your service - and your clan's respect - and I will grant you a place beneath my banner.",
+                () => CanOfferSlaveLeaderRecruitment() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.ClanLeader,
+                StartSlaveLeaderPersuasion,
                 DialoguePriority);
 
             starter.AddPlayerLine(
@@ -2584,7 +2678,8 @@ namespace SlaveSystemPlus
                 "ssp_slave_leader_options",
                 "ssp_slave_persuasion_begin",
                 "{=SSP_SLAVE_LEADER_OFFER}Swear service to me, and I will grant you a place beneath my banner.",
-                CanOfferSlaveLeaderRecruitment,
+                () => CanOfferSlaveLeaderRecruitment() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RegularLord,
                 StartSlaveLeaderPersuasion,
                 DialoguePriority);
 
@@ -2617,11 +2712,42 @@ namespace SlaveSystemPlus
                 DialoguePriority);
 
             starter.AddDialogLine(
+                "ssp_slave_persuasion_begin_ruler",
+                "ssp_slave_persuasion_begin",
+                "ssp_slave_persuasion_options",
+                "{=SSP_SLAVE_PERSUASION_BEGIN_RULER}A king does not trade his crown for chains. If you would have me serve, give me a reason worthy of a king.",
+                () => _slavePersuasionRunning &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.Ruler,
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_persuasion_begin_royal",
+                "ssp_slave_persuasion_begin",
+                "ssp_slave_persuasion_options",
+                "{=SSP_SLAVE_PERSUASION_BEGIN_ROYAL}My blood has ruled for generations. One word from you must outweigh all of that - try.",
+                () => _slavePersuasionRunning &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RoyalFamily,
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_persuasion_begin_clan",
+                "ssp_slave_persuasion_begin",
+                "ssp_slave_persuasion_options",
+                "{=SSP_SLAVE_PERSUASION_BEGIN_CLAN}My clan watches my choice. Give me a reason to swear to you that I will not regret.",
+                () => _slavePersuasionRunning &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.ClanLeader,
+                null,
+                DialoguePriority);
+
+            starter.AddDialogLine(
                 "ssp_slave_persuasion_begin",
                 "ssp_slave_persuasion_begin",
                 "ssp_slave_persuasion_options",
                 "{=SSP_SLAVE_PERSUASION_BEGIN}You have enslaved me. Why should I trust you? Give me a reason to serve you.",
-                () => _slavePersuasionRunning,
+                () => _slavePersuasionRunning &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RegularLord,
                 null,
                 DialoguePriority);
 
@@ -2673,11 +2799,42 @@ namespace SlaveSystemPlus
                 DialoguePriority);
 
             starter.AddDialogLine(
+                "ssp_slave_persuasion_success_ruler",
+                "ssp_slave_persuasion_check",
+                "close_window",
+                "{=SSP_SLAVE_PERSUASION_SUCCESS_RULER}So be it. A king's word, once given, is iron. I will serve.",
+                () => SlavePersuasionSucceeded() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.Ruler,
+                FinishSuccessfulSlavePersuasion,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_persuasion_success_royal",
+                "ssp_slave_persuasion_check",
+                "close_window",
+                "{=SSP_SLAVE_PERSUASION_SUCCESS_ROYAL}Then it is decided. My blood will not shame your banner.",
+                () => SlavePersuasionSucceeded() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RoyalFamily,
+                FinishSuccessfulSlavePersuasion,
+                DialoguePriority);
+
+            starter.AddDialogLine(
+                "ssp_slave_persuasion_success_clan",
+                "ssp_slave_persuasion_check",
+                "close_window",
+                "{=SSP_SLAVE_PERSUASION_SUCCESS_CLAN}Then it is settled. My clan and I are yours to command.",
+                () => SlavePersuasionSucceeded() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.ClanLeader,
+                FinishSuccessfulSlavePersuasion,
+                DialoguePriority);
+
+            starter.AddDialogLine(
                 "ssp_slave_persuasion_success",
                 "ssp_slave_persuasion_check",
                 "close_window",
                 "{=SSP_SLAVE_PERSUASION_SUCCESS}Very well. I will serve under your banner.",
-                SlavePersuasionSucceeded,
+                () => SlavePersuasionSucceeded() &&
+                      GetLordRank(Hero.OneToOneConversationHero) == LordRank.RegularLord,
                 FinishSuccessfulSlavePersuasion,
                 DialoguePriority);
 
@@ -2886,6 +3043,208 @@ namespace SlaveSystemPlus
 
             return character;
         }
+        // ==== فئات العبيد: رجال / نساء / أطفال + الوحدات الاحتياطية ====
+
+        internal enum SlaveTroopCategory
+        {
+            Men = 0,
+            Women = 1,
+            Children = 2
+        }
+
+        private const string WomenSlaveTroopPrefix = "ssp_slave_women_";
+        private const string ChildrenSlaveTroopPrefix = "ssp_slave_children_";
+        private const string FallbackSlaveTroopPrefix = "ssp_slave_fallback_";
+
+        private static bool IsBasicSlaveTroopShape(CharacterObject character)
+        {
+            return character != null &&
+                   !character.IsHero &&
+                   !character.IsTemplate &&
+                   !character.IsMounted &&
+                   !string.IsNullOrEmpty(character.StringId);
+        }
+
+        private static bool IsCategorySlaveTroop(
+            CharacterObject character,
+            string prefix,
+            string cultureId)
+        {
+            if (!IsBasicSlaveTroopShape(character) ||
+                string.IsNullOrEmpty(cultureId))
+            {
+                return false;
+            }
+
+            string id = character.StringId;
+
+            foreach (string middle in new[] { string.Empty, "t2_", "t3_" })
+            {
+                if (string.Equals(
+                        id,
+                        prefix + middle + cultureId,
+                        StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool IsFallbackSlaveTroop(CharacterObject character)
+        {
+            if (!IsBasicSlaveTroopShape(character) ||
+                !character.StringId.StartsWith(
+                    FallbackSlaveTroopPrefix,
+                    StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            string rest = character.StringId.Substring(
+                FallbackSlaveTroopPrefix.Length);
+
+            return string.Equals(rest, "men", StringComparison.Ordinal) ||
+                   string.Equals(rest, "men_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "men_t3", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women_t3", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children_t3", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// أي وحدة تابعة لنظام العبيد: رجال الثقافة (ssp_slave_{culture})،
+        /// أو نساء/أطفال الثقافة، أو الوحدات الاحتياطية بدون ثقافة.
+        /// </summary>
+        private static bool IsSlaveSystemTroop(CharacterObject character)
+        {
+            if (IsGeneratedSlaveTroop(character))
+                return true;
+
+            if (!IsBasicSlaveTroopShape(character) ||
+                character.Culture == null ||
+                string.IsNullOrEmpty(character.Culture.StringId))
+            {
+                return false;
+            }
+
+            string cultureId = character.Culture.StringId;
+
+            return IsCategorySlaveTroop(character, WomenSlaveTroopPrefix, cultureId) ||
+                   IsCategorySlaveTroop(character, ChildrenSlaveTroopPrefix, cultureId) ||
+                   IsFallbackSlaveTroop(character);
+        }
+
+        private static CharacterObject FindSlaveTroop(string troopId)
+        {
+            if (string.IsNullOrEmpty(troopId))
+                return null;
+
+            CharacterObject character = CharacterObject.Find(troopId);
+
+            return IsBasicSlaveTroopShape(character) ? character : null;
+        }
+
+        private static CharacterObject GetCategorySlaveTroop(
+            CultureObject culture,
+            SlaveTroopCategory category)
+        {
+            if (culture == null ||
+                string.IsNullOrEmpty(culture.StringId))
+            {
+                return null;
+            }
+
+            if (category == SlaveTroopCategory.Men)
+                return GetGeneratedSlaveTroop(culture);
+
+            string prefix =
+                category == SlaveTroopCategory.Women
+                    ? WomenSlaveTroopPrefix
+                    : ChildrenSlaveTroopPrefix;
+
+            CharacterObject troop =
+                FindSlaveTroop(prefix + culture.StringId);
+
+            if (troop == null ||
+                troop.Culture == null ||
+                !string.Equals(
+                    troop.Culture.StringId,
+                    culture.StringId,
+                    StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            return troop;
+        }
+
+        private static CharacterObject GetFallbackSlaveTroop(
+            SlaveTroopCategory category)
+        {
+            string suffix;
+
+            switch (category)
+            {
+                case SlaveTroopCategory.Women:
+                    suffix = "women";
+                    break;
+                case SlaveTroopCategory.Children:
+                    suffix = "children";
+                    break;
+                default:
+                    suffix = "men";
+                    break;
+            }
+
+            CharacterObject troop =
+                FindSlaveTroop(FallbackSlaveTroopPrefix + suffix);
+
+            return IsFallbackSlaveTroop(troop) ? troop : null;
+        }
+
+        /// <summary>
+        /// وحدة العبيد التي تتحول إليها صفقات السوق. تُفضَّل وحدات الثقافة
+        /// (رجال/نساء/أطفال عشوائيًا)، وتُستخدم الوحدات الاحتياطية بدون
+        /// ثقافة فقط عندما لا يتعرف المود على ثقافة السوق.
+        /// </summary>
+        private static CharacterObject GetMarketSlaveTroop(CultureObject culture)
+        {
+            SlaveTroopCategory category =
+                (SlaveTroopCategory)MBRandom.RandomInt(3);
+
+            CharacterObject troop =
+                GetCategorySlaveTroop(culture, category);
+
+            if (troop != null)
+                return troop;
+
+            // الثقافة معروفة لدى المود لكن لا تملك هذه الفئة — رجالها.
+            CharacterObject men = GetGeneratedSlaveTroop(culture);
+
+            if (men != null)
+                return men;
+
+            // المود لا يعرف هذه الثقافة إطلاقًا — الوحدات الاحتياطية.
+            return GetFallbackSlaveTroop(category) ??
+                   GetFallbackSlaveTroop(SlaveTroopCategory.Men);
+        }
+
+        /// <summary>
+        /// وحدة العبيد المرجعية للأسعار (ثابتة لا عشوائية): رجال الثقافة
+        /// ثم رجال الوحدات الاحتياطية.
+        /// </summary>
+        private static CharacterObject GetReferenceSlaveTroop(
+            CultureObject culture)
+        {
+            return GetCategorySlaveTroop(culture, SlaveTroopCategory.Men) ??
+                   GetFallbackSlaveTroop(SlaveTroopCategory.Men);
+        }
+
         private int GetLordRansomPrice(Hero hero)
         {
             if (hero == null || hero.CharacterObject == null)
@@ -3014,6 +3373,169 @@ namespace SlaveSystemPlus
                    hero.Clan.Kingdom != null &&
                    hero.Clan.Kingdom.Leader == hero;
         }
+
+        // ==== الرتب: تُحدَّد من المنصب الفعلي داخل المملكة وليس من ====
+        // ==== قوة الكلان. شكل الكلان (Tier) عامل نفوذ منفصل فقط. ====
+
+        internal enum LordRank
+        {
+            RegularLord = 0,
+            ClanLeader = 1,
+            RoyalFamily = 2,
+            Ruler = 3
+        }
+
+        internal static LordRank GetLordRank(Hero hero)
+        {
+            if (hero == null)
+                return LordRank.RegularLord;
+
+            if (IsKing(hero))
+                return LordRank.Ruler;
+
+            Clan clan = hero.Clan;
+
+            if (clan == null)
+                return LordRank.RegularLord;
+
+            // ولي العهد أو أي فرد من العائلة الحاكمة: قائد المملكة ينتمي
+            // لنفس الكلان، وباستثناء قائد الكلان نفسه.
+            Kingdom kingdom = clan.Kingdom;
+
+            if (kingdom != null &&
+                kingdom.Leader != null &&
+                kingdom.Leader.Clan == clan &&
+                hero != clan.Leader)
+            {
+                return LordRank.RoyalFamily;
+            }
+
+            if (clan.Leader == hero)
+                return LordRank.ClanLeader;
+
+            return LordRank.RegularLord;
+        }
+
+        private bool IsCurrentSlaveLeaderRank(LordRank rank)
+        {
+            return IsCurrentSlaveLeader() &&
+                   GetLordRank(Hero.OneToOneConversationHero) == rank;
+        }
+
+        private bool IsCurrentCapturedLordRank(LordRank rank)
+        {
+            return IsCurrentCapturedLordForRansom() &&
+                   GetLordRank(Hero.OneToOneConversationHero) == rank;
+        }
+
+        /// <summary>
+        /// مضاعف صعوبة الإقناع حسب الرتبة والنفوذ: الملك أصعب إقناعًا
+        /// من ولي العهد، ثم زعيم الكلان، ثم اللورد العادي. شكل الكلان
+        /// (Tier) يضيف تأثيرًا خفيفًا على النفوذ فقط دون تغيير الرتبة.
+        /// </summary>
+        private static float GetRankPersuasionMultiplier(Hero hero)
+        {
+            if (hero == null)
+                return 1.0f;
+
+            float rankFactor;
+
+            switch (GetLordRank(hero))
+            {
+                case LordRank.Ruler:
+                    rankFactor = 0.70f;
+                    break;
+                case LordRank.RoyalFamily:
+                    rankFactor = 0.80f;
+                    break;
+                case LordRank.ClanLeader:
+                    rankFactor = 0.90f;
+                    break;
+                default:
+                    rankFactor = 1.0f;
+                    break;
+            }
+
+            int tier = hero.Clan != null
+                ? Math.Max(0, Math.Min(6, hero.Clan.Tier))
+                : 0;
+
+            return rankFactor * (1.0f - tier * 0.01f);
+        }
+
+        /// <summary>
+        /// عقوبة العلاقات عند استعباد اللورد تزداد بمنصبه: استعباد
+        /// ملك يغضب مملكته ثلاثة أضعاف اللورد العادي.
+        /// </summary>
+        private static int GetRankRelationPenalty(Hero hero)
+        {
+            switch (GetLordRank(hero))
+            {
+                case LordRank.Ruler:
+                    return EnslavedLordRelationPenalty * 3;
+                case LordRank.RoyalFamily:
+                    return EnslavedLordRelationPenalty * 2;
+                case LordRank.ClanLeader:
+                    return EnslavedLordRelationPenalty +
+                           EnslavedLordRelationPenalty / 2;
+                default:
+                    return EnslavedLordRelationPenalty;
+            }
+        }
+
+        /// <summary>
+        /// مكافأة إقناع اللورد وتجنيده تزداد بمنصبه: إقناع ملك أو
+        /// ولي عهد يمنح شهرة ونفوذًا أكبر من اللورد العادي.
+        /// </summary>
+        private static void ApplyRecruitmentRankReward(Hero hero)
+        {
+            int renown;
+            int influence;
+
+            switch (GetLordRank(hero))
+            {
+                case LordRank.Ruler:
+                    renown = 50;
+                    influence = 100;
+                    break;
+                case LordRank.RoyalFamily:
+                    renown = 30;
+                    influence = 60;
+                    break;
+                case LordRank.ClanLeader:
+                    renown = 20;
+                    influence = 40;
+                    break;
+                default:
+                    renown = 10;
+                    influence = 20;
+                    break;
+            }
+
+            try
+            {
+                GainRenownAction.Apply(Hero.MainHero, renown, false);
+            }
+            catch
+            {
+            }
+
+            try
+            {
+                if (Clan.PlayerClan != null &&
+                    Clan.PlayerClan.Kingdom != null)
+                {
+                    ChangeClanInfluenceAction.Apply(
+                        Clan.PlayerClan,
+                        influence);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+
 
         private static Clan FindKingdomSuccessorClan(Hero king)
         {
@@ -3198,6 +3720,11 @@ namespace SlaveSystemPlus
                 float fearFactor =
                     ClampStat(persuasionTarget.Fear) / 100f;
 
+                // الرتبة تخفض الحصيلة فوق الحد الأدنى فقط: ملوك
+                // وأمراء أصعب إقناعًا من اللورد العادي.
+                float rankMultiplier =
+                    GetRankPersuasionMultiplier(hero);
+
                 for (int i = 0; i < _slavePersuasionOptions.Length; i++)
                 {
                     PersuasionOptionArgs option =
@@ -3225,6 +3752,9 @@ namespace SlaveSystemPlus
                         baseChance,
                         Math.Min(maxChance, chance));
 
+                    chance = baseChance +
+                        (chance - baseChance) * rankMultiplier;
+
                     ActiveSlavePersuasionOptions.Add(option);
                     ActiveSlavePersuasionChances.Add(option, chance);
                 }
@@ -3236,7 +3766,9 @@ namespace SlaveSystemPlus
                     2f,
                     1f,
                     0f,
-                    PersuasionDifficulty.Medium);
+                    GetLordRank(hero) == LordRank.RegularLord
+                        ? PersuasionDifficulty.Medium
+                        : PersuasionDifficulty.Hard);
 
                 _slavePersuasionRunning = true;
 
@@ -3493,6 +4025,10 @@ namespace SlaveSystemPlus
                     false);
 
                 SlaveLeaderNameMarkerPatch.RegisterRecruitedHero(hero);
+
+                // المكافأة تزداد بمنصبه: إقناع ملك أو ولي عهد يمنح
+                // شهرة ونفوذًا أكبر من اللورد العادي.
+                ApplyRecruitmentRankReward(hero);
 
                 if (hero.CompanionOf != Clan.PlayerClan ||
                     hero.PartyBelongedTo != MobileParty.MainParty)
@@ -4556,7 +5092,7 @@ namespace SlaveSystemPlus
 
             if (regularPicks.Count > 0)
             {
-                marketSlave = GetGeneratedSlaveTroop(seller.Culture);
+                marketSlave = GetMarketSlaveTroop(seller.Culture);
 
                 if (marketSlave == null)
                 {
@@ -4750,7 +5286,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(seller.Culture);
+                GetMarketSlaveTroop(seller.Culture);
 
             if (marketSlave == null)
             {
@@ -8502,7 +9038,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(marketCulture);
+                GetReferenceSlaveTroop(marketCulture);
 
             if (marketSlave == null)
                 return 0;
@@ -8769,7 +9305,7 @@ namespace SlaveSystemPlus
                 if (character.IsHero)
                     return character.HeroObject == null;
 
-                return IsGeneratedSlaveTroop(character) ||
+                return IsSlaveSystemTroop(character) ||
                        !IsEligiblePlayerSoldier(character);
             });
 
@@ -8977,7 +9513,7 @@ namespace SlaveSystemPlus
                     ChangeRelationAction.ApplyRelationChangeBetweenHeroes(
                         enslavedLord,
                         otherHero,
-                        EnslavedLordRelationPenalty,
+                        GetRankRelationPenalty(enslavedLord),
                         false);
                 }
                 catch

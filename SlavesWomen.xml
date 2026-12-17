@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+
+  <!-- Slave System Plus - women slave upgrade trees (one tree per culture). Tier 1 is the slave; tier 2-3 are the mod's own special tree. -->
+  <NPCCharacter id="ssp_slave_women_empire"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_empire_name}Imperial Slave Woman"
+                culture="Culture.empire"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_empire" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_empire"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_empire_name}Imperial Freedwoman"
+                culture="Culture.empire"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_empire" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_empire"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_empire_name}Imperial Woman-at-Arms"
+                culture="Culture.empire"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_vlandia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_vlandia_name}Vlandian Slave Woman"
+                culture="Culture.vlandia"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_vlandia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_vlandia"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_vlandia_name}Vlandian Freedwoman"
+                culture="Culture.vlandia"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_vlandia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_vlandia"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_vlandia_name}Vlandian Woman-at-Arms"
+                culture="Culture.vlandia"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_sturgia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_sturgia_name}Sturgian Slave Woman"
+                culture="Culture.sturgia"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_sturgia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_sturgia"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_sturgia_name}Sturgian Freedwoman"
+                culture="Culture.sturgia"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_sturgia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_sturgia"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_sturgia_name}Sturgian Woman-at-Arms"
+                culture="Culture.sturgia"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_battania"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_battania_name}Battanian Slave Woman"
+                culture="Culture.battania"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_battania" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_battania"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_battania_name}Battanian Freedwoman"
+                culture="Culture.battania"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_battania" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_battania"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_battania_name}Battanian Woman-at-Arms"
+                culture="Culture.battania"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_aserai"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_aserai_name}Aserai Slave Woman"
+                culture="Culture.aserai"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_aserai" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_aserai"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_aserai_name}Aserai Freedwoman"
+                culture="Culture.aserai"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_aserai" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_aserai"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_aserai_name}Aserai Woman-at-Arms"
+                culture="Culture.aserai"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_khuzait"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_khuzait_name}Khuzait Slave Woman"
+                culture="Culture.khuzait"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_khuzait" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_khuzait"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_khuzait_name}Khuzait Freedwoman"
+                culture="Culture.khuzait"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_khuzait" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_khuzait"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_khuzait_name}Khuzait Woman-at-Arms"
+                culture="Culture.khuzait"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+</NPCCharacters>

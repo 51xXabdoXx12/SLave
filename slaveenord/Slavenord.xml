@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <NPCCharacters>
 
   <NPCCharacter id="ssp_slave_nord"
@@ -18,6 +18,119 @@
 		<EquipmentRoster civilian="true">
 			<equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
 		</EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+
+
+  <NPCCharacter id="ssp_slave_women_nord"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_women_nord_name}Nord Slave Woman"
+                culture="Culture.nord"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t2_nord" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t2_nord"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_women_t2_nord_name}Nord Freedwoman"
+                culture="Culture.nord"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_women_t3_nord" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_women_t3_nord"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_women_t3_nord_name}Nord Woman-at-Arms"
+                culture="Culture.nord"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_nord"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_nord_name}Nord Slave Child"
+                culture="Culture.nord"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_nord" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_nord"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_nord_name}Nord Slave Youth"
+                culture="Culture.nord"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_nord" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_nord"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_nord_name}Nord Fledgling"
+                culture="Culture.nord"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
     </Equipments>
   </NPCCharacter>
 
