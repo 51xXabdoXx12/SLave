@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+
+  <NPCCharacter id="ssp_slave_nord"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_nord_name}Unarmored Nord Slave"
+                culture="Culture.nord"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.nord_hirdmann" />
+    </upgrade_targets>
+    <Equipments>
+		<EquipmentRoster civilian="false">
+			<equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+		</EquipmentRoster>
+
+		<EquipmentRoster civilian="true">
+			<equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+		</EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+</NPCCharacters>
