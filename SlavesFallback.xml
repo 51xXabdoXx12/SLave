@@ -155,9 +155,6 @@
                 name="{=ssp_slave_fallback_children_name}Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_empire" />
-    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t2" />
     </upgrade_targets>
@@ -177,9 +174,6 @@
                 name="{=ssp_slave_fallback_children_t2_name}Skilled Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_empire" />
-    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t3" />
     </upgrade_targets>
@@ -199,9 +193,6 @@
                 name="{=ssp_slave_fallback_children_t3_name}Veteran Slave Child"
                 culture="Culture.neutral_culture"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_empire" />
-    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
