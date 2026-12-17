@@ -75,11 +75,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t2" />
@@ -104,11 +104,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t3" />
@@ -133,11 +133,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -154,7 +154,11 @@
                 level="1"
                 name="{=ssp_slave_fallback_children_name}Slave Child"
                 culture="Culture.neutral_culture"
-                occupation="Soldier">
+                occupation="Soldier"
+                age="10">
+    <face>
+      <face_key_template value="BodyProperty.townsman_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t2" />
     </upgrade_targets>
@@ -173,7 +177,11 @@
                 level="4"
                 name="{=ssp_slave_fallback_children_t2_name}Skilled Slave Child"
                 culture="Culture.neutral_culture"
-                occupation="Soldier">
+                occupation="Soldier"
+                age="10">
+    <face>
+      <face_key_template value="BodyProperty.townsman_empire" />
+    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t3" />
     </upgrade_targets>
@@ -192,7 +200,11 @@
                 level="8"
                 name="{=ssp_slave_fallback_children_t3_name}Veteran Slave Child"
                 culture="Culture.neutral_culture"
-                occupation="Soldier">
+                occupation="Soldier"
+                age="10">
+    <face>
+      <face_key_template value="BodyProperty.townsman_empire" />
+    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
