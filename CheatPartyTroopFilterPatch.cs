@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using HarmonyLib;
 using TaleWorlds.CampaignSystem;
@@ -8,18 +8,37 @@ namespace SlaveSystemPlus
 {
     internal static class CheatPartyTroopFilterPatch
     {
+        // الهدف الحقيقي (مؤكد من تقارير الكراش والتعديلات المشابهة):
+        // PartyScreenManager.GetRosterWithAllGameTroops. نبقي المرشح
+        // القديم كخطة بديلة للإصدارات المختلفة.
+        private static readonly string[] CandidateTypeNames =
+        {
+            "TaleWorlds.CampaignSystem.Party.PartyScreenManager",
+            "Helpers.PartyScreenHelper"
+        };
+
+        private const string TargetMethodName = "GetRosterWithAllGameTroops";
+
         internal static bool Install(Harmony harmony)
         {
             try
             {
-                Type helperType =
-                    AccessTools.TypeByName("Helpers.PartyScreenHelper");
+                MethodInfo target = null;
 
-                MethodInfo target = helperType == null
-                    ? null
-                    : AccessTools.Method(
-                        helperType,
-                        "GetRosterWithAllGameTroops");
+                foreach (string typeName in CandidateTypeNames)
+                {
+                    Type candidateType = AccessTools.TypeByName(typeName);
+
+                    if (candidateType == null)
+                        continue;
+
+                    target = AccessTools.Method(
+                        candidateType,
+                        TargetMethodName);
+
+                    if (target != null)
+                        break;
+                }
 
                 MethodInfo postfix = AccessTools.Method(
                     typeof(CheatPartyTroopFilterPatch),
@@ -52,34 +71,44 @@ namespace SlaveSystemPlus
 
         private static void Postfix(ref TroopRoster __result)
         {
-            if (__result == null)
-                return;
-
-            TroopRoster filtered =
-                TroopRoster.CreateDummyTroopRoster();
-
-            foreach (TroopRosterElement entry
-                     in __result.GetTroopRoster())
+            // لا تدع أي فشل في التصفية يكسر شاشة البارتي أبداً.
+            try
             {
-                CharacterObject character = entry.Character;
+                if (__result == null)
+                    return;
 
-                if (character == null || entry.Number <= 0)
-                    continue;
+                TroopRoster filtered =
+                    TroopRoster.CreateDummyTroopRoster();
 
-                string id = character.StringId ?? string.Empty;
-
-                // وحدات هذا المود فقط تُستبعد من قائمة قوات الغش.
-                if (id.StartsWith(
-                        "ssp_slave_",
-                        StringComparison.OrdinalIgnoreCase))
+                foreach (TroopRosterElement entry
+                         in __result.GetTroopRoster())
                 {
-                    continue;
+                    CharacterObject character = entry.Character;
+
+                    if (character == null || entry.Number <= 0)
+                        continue;
+
+                    string id = character.StringId ?? string.Empty;
+
+                    // وحدات هذا المود فقط تُستبعد من قائمة قوات الغش.
+                    if (id.StartsWith(
+                            "ssp_slave_",
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    filtered.AddToCounts(character, entry.Number);
                 }
 
-                filtered.AddToCounts(character, entry.Number);
+                __result = filtered;
             }
-
-            __result = filtered;
+            catch (Exception exception)
+            {
+                SlaveModLog.Exception(
+                    "CheatPartyTroopFilterPatch.Postfix",
+                    exception);
+            }
         }
     }
 }

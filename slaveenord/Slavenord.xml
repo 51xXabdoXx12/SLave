@@ -116,9 +116,6 @@
                 name="{=ssp_slave_children_nord_name}Nord Slave Child"
                 culture="Culture.nord"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_sturgia" />
-    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_nord" />
     </upgrade_targets>
@@ -138,9 +135,6 @@
                 name="{=ssp_slave_children_t2_nord_name}Nord Slave Youth"
                 culture="Culture.nord"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_sturgia" />
-    </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_nord" />
     </upgrade_targets>
@@ -160,9 +154,6 @@
                 name="{=ssp_slave_children_t3_nord_name}Nord Fledgling"
                 culture="Culture.nord"
                 occupation="Soldier">
-    <face>
-      <face_key_template value="BodyProperty.townsman_child_sturgia" />
-    </face>
     <Equipments>
       <EquipmentRoster civilian="false">
         <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
