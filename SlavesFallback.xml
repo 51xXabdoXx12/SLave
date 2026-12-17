@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+
+  <!-- Slave System Plus - cultureless fallback slaves (men/women/children, 3 tiers each). Used only when the mod does not know a culture (e.g. kingdoms added by other mods). -->
+  <NPCCharacter id="ssp_slave_fallback_men"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_fallback_men_name}Slave"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_men_t2" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_men_t2"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_fallback_men_t2_name}Skilled Slave"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_men_t3" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_men_t3"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_fallback_men_t3_name}Veteran Slave"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_women"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_fallback_women_name}Slave Woman"
+                culture="Culture.neutral_culture"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t2" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_women_t2"
+                default_group="Infantry"
+                level="5"
+                name="{=ssp_slave_fallback_women_t2_name}Skilled Slave Woman"
+                culture="Culture.neutral_culture"
+                is_female="true"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_women_t3" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_women_t3"
+                default_group="Infantry"
+                level="10"
+                name="{=ssp_slave_fallback_women_t3_name}Veteran Slave Woman"
+                culture="Culture.neutral_culture"
+                is_female="true"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_children"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_fallback_children_name}Slave Child"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t2" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_children_t2"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_fallback_children_t2_name}Skilled Slave Child"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_fallback_children_t3" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_fallback_children_t3"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_fallback_children_t3_name}Veteran Slave Child"
+                culture="Culture.neutral_culture"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+</NPCCharacters>

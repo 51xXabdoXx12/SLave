@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using SlaveSystemPlus;
 using System;
 using System.Collections;
@@ -225,7 +225,7 @@ namespace SlaveSystemPlus
             CharacterObject character)
         {
             // استثناء وحدة العبد الخاصة: غير راكبة ومطابقة لثقافتها.
-            if (IsGeneratedSlaveTroop(character))
+            if (IsSlaveSystemTroop(character))
                 return true;
 
             if (character == null ||
@@ -246,7 +246,7 @@ namespace SlaveSystemPlus
         private static bool IsNpcMarketRestockCandidate(
             CharacterObject character)
         {
-            return IsGeneratedSlaveTroop(character) &&
+            return IsSlaveSystemTroop(character) &&
                    HasDisplayableNpcMarketName(character);
         }
 
@@ -254,13 +254,25 @@ namespace SlaveSystemPlus
             CharacterObject character,
             CultureObject culture)
         {
-            return culture != null &&
-                   IsNpcMarketRestockCandidate(character) &&
-                   character.Culture != null &&
-                   string.Equals(
-                       character.Culture.StringId,
-                       culture.StringId,
-                       StringComparison.Ordinal);
+            if (culture == null ||
+                !IsNpcMarketRestockCandidate(character) ||
+                character.Culture == null)
+            {
+                return false;
+            }
+
+            if (string.Equals(
+                    character.Culture.StringId,
+                    culture.StringId,
+                    StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            // الوحدات الاحتياطية بدون ثقافة تُستخدم فقط عندما لا يتعرف
+            // المود على ثقافة السوق (مثل ممالك أضافتها مودات أخرى).
+            return IsFallbackSlaveTroop(character) &&
+                   GetGeneratedSlaveTroop(culture) == null;
         }
 
         private static TextObject MountedTroopRestrictionText()
@@ -1938,9 +1950,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                seller.Culture != null
-                    ? GetGeneratedSlaveTroop(seller.Culture)
-                    : null;
+                GetMarketSlaveTroop(seller.Culture);
 
             TroopRoster available =
                 TroopRoster.CreateDummyTroopRoster();
@@ -2009,7 +2019,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(seller.Culture);
+                GetMarketSlaveTroop(seller.Culture);
 
             if (marketSlave == null)
             {
@@ -2886,6 +2896,208 @@ namespace SlaveSystemPlus
 
             return character;
         }
+        // ==== فئات العبيد: رجال / نساء / أطفال + الوحدات الاحتياطية ====
+
+        internal enum SlaveTroopCategory
+        {
+            Men = 0,
+            Women = 1,
+            Children = 2
+        }
+
+        private const string WomenSlaveTroopPrefix = "ssp_slave_women_";
+        private const string ChildrenSlaveTroopPrefix = "ssp_slave_children_";
+        private const string FallbackSlaveTroopPrefix = "ssp_slave_fallback_";
+
+        private static bool IsBasicSlaveTroopShape(CharacterObject character)
+        {
+            return character != null &&
+                   !character.IsHero &&
+                   !character.IsTemplate &&
+                   !character.IsMounted &&
+                   !string.IsNullOrEmpty(character.StringId);
+        }
+
+        private static bool IsCategorySlaveTroop(
+            CharacterObject character,
+            string prefix,
+            string cultureId)
+        {
+            if (!IsBasicSlaveTroopShape(character) ||
+                string.IsNullOrEmpty(cultureId))
+            {
+                return false;
+            }
+
+            string id = character.StringId;
+
+            foreach (string middle in new[] { string.Empty, "t2_", "t3_" })
+            {
+                if (string.Equals(
+                        id,
+                        prefix + middle + cultureId,
+                        StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool IsFallbackSlaveTroop(CharacterObject character)
+        {
+            if (!IsBasicSlaveTroopShape(character) ||
+                !character.StringId.StartsWith(
+                    FallbackSlaveTroopPrefix,
+                    StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            string rest = character.StringId.Substring(
+                FallbackSlaveTroopPrefix.Length);
+
+            return string.Equals(rest, "men", StringComparison.Ordinal) ||
+                   string.Equals(rest, "men_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "men_t3", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "women_t3", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children_t2", StringComparison.Ordinal) ||
+                   string.Equals(rest, "children_t3", StringComparison.Ordinal);
+        }
+
+        /// <summary>
+        /// أي وحدة تابعة لنظام العبيد: رجال الثقافة (ssp_slave_{culture})،
+        /// أو نساء/أطفال الثقافة، أو الوحدات الاحتياطية بدون ثقافة.
+        /// </summary>
+        private static bool IsSlaveSystemTroop(CharacterObject character)
+        {
+            if (IsGeneratedSlaveTroop(character))
+                return true;
+
+            if (!IsBasicSlaveTroopShape(character) ||
+                character.Culture == null ||
+                string.IsNullOrEmpty(character.Culture.StringId))
+            {
+                return false;
+            }
+
+            string cultureId = character.Culture.StringId;
+
+            return IsCategorySlaveTroop(character, WomenSlaveTroopPrefix, cultureId) ||
+                   IsCategorySlaveTroop(character, ChildrenSlaveTroopPrefix, cultureId) ||
+                   IsFallbackSlaveTroop(character);
+        }
+
+        private static CharacterObject FindSlaveTroop(string troopId)
+        {
+            if (string.IsNullOrEmpty(troopId))
+                return null;
+
+            CharacterObject character = CharacterObject.Find(troopId);
+
+            return IsBasicSlaveTroopShape(character) ? character : null;
+        }
+
+        private static CharacterObject GetCategorySlaveTroop(
+            CultureObject culture,
+            SlaveTroopCategory category)
+        {
+            if (culture == null ||
+                string.IsNullOrEmpty(culture.StringId))
+            {
+                return null;
+            }
+
+            if (category == SlaveTroopCategory.Men)
+                return GetGeneratedSlaveTroop(culture);
+
+            string prefix =
+                category == SlaveTroopCategory.Women
+                    ? WomenSlaveTroopPrefix
+                    : ChildrenSlaveTroopPrefix;
+
+            CharacterObject troop =
+                FindSlaveTroop(prefix + culture.StringId);
+
+            if (troop == null ||
+                troop.Culture == null ||
+                !string.Equals(
+                    troop.Culture.StringId,
+                    culture.StringId,
+                    StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            return troop;
+        }
+
+        private static CharacterObject GetFallbackSlaveTroop(
+            SlaveTroopCategory category)
+        {
+            string suffix;
+
+            switch (category)
+            {
+                case SlaveTroopCategory.Women:
+                    suffix = "women";
+                    break;
+                case SlaveTroopCategory.Children:
+                    suffix = "children";
+                    break;
+                default:
+                    suffix = "men";
+                    break;
+            }
+
+            CharacterObject troop =
+                FindSlaveTroop(FallbackSlaveTroopPrefix + suffix);
+
+            return IsFallbackSlaveTroop(troop) ? troop : null;
+        }
+
+        /// <summary>
+        /// وحدة العبيد التي تتحول إليها صفقات السوق. تُفضَّل وحدات الثقافة
+        /// (رجال/نساء/أطفال عشوائيًا)، وتُستخدم الوحدات الاحتياطية بدون
+        /// ثقافة فقط عندما لا يتعرف المود على ثقافة السوق.
+        /// </summary>
+        private static CharacterObject GetMarketSlaveTroop(CultureObject culture)
+        {
+            SlaveTroopCategory category =
+                (SlaveTroopCategory)MBRandom.RandomInt(3);
+
+            CharacterObject troop =
+                GetCategorySlaveTroop(culture, category);
+
+            if (troop != null)
+                return troop;
+
+            // الثقافة معروفة لدى المود لكن لا تملك هذه الفئة — رجالها.
+            CharacterObject men = GetGeneratedSlaveTroop(culture);
+
+            if (men != null)
+                return men;
+
+            // المود لا يعرف هذه الثقافة إطلاقًا — الوحدات الاحتياطية.
+            return GetFallbackSlaveTroop(category) ??
+                   GetFallbackSlaveTroop(SlaveTroopCategory.Men);
+        }
+
+        /// <summary>
+        /// وحدة العبيد المرجعية للأسعار (ثابتة لا عشوائية): رجال الثقافة
+        /// ثم رجال الوحدات الاحتياطية.
+        /// </summary>
+        private static CharacterObject GetReferenceSlaveTroop(
+            CultureObject culture)
+        {
+            return GetCategorySlaveTroop(culture, SlaveTroopCategory.Men) ??
+                   GetFallbackSlaveTroop(SlaveTroopCategory.Men);
+        }
+
         private int GetLordRansomPrice(Hero hero)
         {
             if (hero == null || hero.CharacterObject == null)
@@ -4556,7 +4768,7 @@ namespace SlaveSystemPlus
 
             if (regularPicks.Count > 0)
             {
-                marketSlave = GetGeneratedSlaveTroop(seller.Culture);
+                marketSlave = GetMarketSlaveTroop(seller.Culture);
 
                 if (marketSlave == null)
                 {
@@ -4750,7 +4962,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(seller.Culture);
+                GetMarketSlaveTroop(seller.Culture);
 
             if (marketSlave == null)
             {
@@ -8502,7 +8714,7 @@ namespace SlaveSystemPlus
             }
 
             CharacterObject marketSlave =
-                GetGeneratedSlaveTroop(marketCulture);
+                GetReferenceSlaveTroop(marketCulture);
 
             if (marketSlave == null)
                 return 0;
@@ -8769,7 +8981,7 @@ namespace SlaveSystemPlus
                 if (character.IsHero)
                     return character.HeroObject == null;
 
-                return IsGeneratedSlaveTroop(character) ||
+                return IsSlaveSystemTroop(character) ||
                        !IsEligiblePlayerSoldier(character);
             });
 

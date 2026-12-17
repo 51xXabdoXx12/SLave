@@ -1,4 +1,4 @@
-using System.IO; // Keep this for FileStream/Stream
+﻿using System.IO; // Keep this for FileStream/Stream
 using System.Linq;
 using System.Reflection;
 using TaleWorlds.Library;
@@ -23,6 +23,34 @@ namespace SlaveSystemPlus
                 WriteEmbeddedXml(folder, "Slavenord.xml");
             else
                 DeleteNavalXml();
+        }
+
+        // ==== ملفات وحدات العبيد: تُنسخ دائمًا لأن ثقافات الفانيليا ====
+        // ==== والوحدات الاحتياطية موجودة دائمًا في اللعبة.           ====
+
+        private static readonly string[] SlaveTroopXmlFiles =
+        {
+            "SlavesVan.xml",
+            "SlavesWomen.xml",
+            "SlavesChildren.xml",
+            "SlavesFallback.xml"
+        };
+
+        /// <summary>
+        /// Copies the slave troop XML files into ModuleData on every startup.
+        /// They reference only vanilla or neutral cultures, so they are always
+        /// safe to load (unlike the NavalDLC-gated Nord file).
+        /// </summary>
+        public static void ApplySlaveTroopXmls()
+        {
+            foreach (string fileName in SlaveTroopXmlFiles)
+                WriteRootEmbeddedXml(fileName);
+        }
+
+        // Root-level files embed as SlaveSystemPlus.<fileName>.
+        private static void WriteRootEmbeddedXml(string fileName)
+        {
+            WriteEmbeddedResource("SlaveSystemPlus." + fileName, fileName);
         }
 
         // Deletes naval_characters.xml from ModuleData. Safe to call every startup.
@@ -52,7 +80,13 @@ namespace SlaveSystemPlus
 
         private static void WriteEmbeddedXml(string folder, string fileName)
         {
-            string resourceName = $"SlaveSystemPlus.{folder}.{fileName}";
+            WriteEmbeddedResource($"SlaveSystemPlus.{folder}.{fileName}", fileName);
+        }
+
+        private static void WriteEmbeddedResource(
+            string resourceName,
+            string fileName)
+        {
             Assembly assembly = Assembly.GetExecutingAssembly();
 
             using (Stream stream = assembly.GetManifestResourceStream(resourceName))

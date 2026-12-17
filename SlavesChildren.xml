@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NPCCharacters>
+
+  <!-- Slave System Plus - children slave upgrade trees (one tree per culture). Ordinary troop units, not heroes. -->
+  <NPCCharacter id="ssp_slave_children_empire"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_empire_name}Imperial Slave Child"
+                culture="Culture.empire"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_empire" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_empire"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_empire_name}Imperial Slave Youth"
+                culture="Culture.empire"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_empire" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_empire"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_empire_name}Imperial Fledgling"
+                culture="Culture.empire"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_vlandia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_vlandia_name}Vlandian Slave Child"
+                culture="Culture.vlandia"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_vlandia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_vlandia"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_vlandia_name}Vlandian Slave Youth"
+                culture="Culture.vlandia"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_vlandia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_vlandia"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_vlandia_name}Vlandian Fledgling"
+                culture="Culture.vlandia"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_sturgia"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_sturgia_name}Sturgian Slave Child"
+                culture="Culture.sturgia"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_sturgia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_sturgia"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_sturgia_name}Sturgian Slave Youth"
+                culture="Culture.sturgia"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_sturgia" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_sturgia"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_sturgia_name}Sturgian Fledgling"
+                culture="Culture.sturgia"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_battania"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_battania_name}Battanian Slave Child"
+                culture="Culture.battania"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_battania" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_battania"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_battania_name}Battanian Slave Youth"
+                culture="Culture.battania"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_battania" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_battania"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_battania_name}Battanian Fledgling"
+                culture="Culture.battania"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_aserai"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_aserai_name}Aserai Slave Child"
+                culture="Culture.aserai"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_aserai" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_aserai"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_aserai_name}Aserai Slave Youth"
+                culture="Culture.aserai"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_aserai" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_aserai"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_aserai_name}Aserai Fledgling"
+                culture="Culture.aserai"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_khuzait"
+                default_group="Infantry"
+                level="1"
+                name="{=ssp_slave_children_khuzait_name}Khuzait Slave Child"
+                culture="Culture.khuzait"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t2_khuzait" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t2_khuzait"
+                default_group="Infantry"
+                level="4"
+                name="{=ssp_slave_children_t2_khuzait_name}Khuzait Slave Youth"
+                culture="Culture.khuzait"
+                occupation="Soldier">
+    <upgrade_targets>
+      <upgrade_target id="NPCCharacter.ssp_slave_children_t3_khuzait" />
+    </upgrade_targets>
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+  <NPCCharacter id="ssp_slave_children_t3_khuzait"
+                default_group="Infantry"
+                level="8"
+                name="{=ssp_slave_children_t3_khuzait_name}Khuzait Fledgling"
+                culture="Culture.khuzait"
+                occupation="Soldier">
+    <Equipments>
+      <EquipmentRoster civilian="false">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+      <EquipmentRoster civilian="true">
+        <equipment slot="Body" id="Item.bandit_envelope_dress_v1" />
+      </EquipmentRoster>
+    </Equipments>
+  </NPCCharacter>
+
+</NPCCharacters>

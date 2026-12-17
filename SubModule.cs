@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using System.IO;
 using System.Linq;
 using TaleWorlds.CampaignSystem;
@@ -23,6 +23,9 @@ namespace SlaveSystemPlus
                 base.OnSubModuleLoad();
                 SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "before XmlLoader.ApplyDifficulty");
                 XmlLoader.ApplyDifficulty();
+                SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "before XmlLoader.ApplySlaveTroopXmls");
+                XmlLoader.ApplySlaveTroopXmls();
+                SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "XmlLoader.ApplySlaveTroopXmls completed");
                 SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "before PartyCharacterPriceHarmonyPatch.Install");
                 bool pricePatchInstalled = PartyCharacterPriceHarmonyPatch.Install();
                 SlaveModLog.Checkpoint("SubModule.OnSubModuleLoad", "price patch installed=" + pricePatchInstalled);
