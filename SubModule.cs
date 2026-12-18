@@ -17,7 +17,7 @@ namespace SlaveSystemPlus
         protected override void OnSubModuleLoad()
         {
             SlaveModLog.Start();
-            SlaveModLog.Enter("SubModule.OnSubModuleLoad");
+            SlaveModLog.Enter("SubModule.OnSubModuleLoad (build 2026-12-18a)");
             try
             {
                 base.OnSubModuleLoad();
