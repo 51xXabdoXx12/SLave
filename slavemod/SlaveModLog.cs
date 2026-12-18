@@ -56,7 +56,7 @@ namespace SlaveSystemPlus
             _enabled = enabled;
             if (enabled)
             {
-                Write("===== SlaveSystemPlus diagnostic session started =====");
+                Write("===== SlaveSystemPlus diagnostic session started (build 2026-12-18a) =====");
                 Write("Log file: " + LogPath);
                 Write("Detailed diagnostic logging enabled from MCM.");
                 FlushEarlyBuffer();

@@ -6,8 +6,13 @@ using TaleWorlds.CampaignSystem.Roster;
 
 namespace SlaveSystemPlus
 {
+    // يُثبَّت تلقائياً عبر Harmony.PatchAll (لا يعتمد على استدعاء خارجي)،
+    // حتى لو كان ملف SubModule.cs في مشروع البناء قديماً.
+    [HarmonyPatch]
     internal static class CheatPartyTroopFilterPatch
     {
+        internal const string BuildStamp = "2026-12-18a";
+
         // الهدف الحقيقي (مؤكد من تقارير الكراش والتعديلات المشابهة):
         // PartyScreenManager.GetRosterWithAllGameTroops. نبقي المرشح
         // القديم كخطة بديلة للإصدارات المختلفة.
@@ -19,45 +24,82 @@ namespace SlaveSystemPlus
 
         private const string TargetMethodName = "GetRosterWithAllGameTroops";
 
+        private static MethodBase _target;
+        private static bool _installed;
+
+        // Harmony يستدعي Prepare أولاً: false = تخطي الكلاس بهدوء (بدون خطأ).
+        private static bool Prepare()
+        {
+            if (_installed)
+                return false;
+
+            _target = ResolveTarget();
+
+            if (_target == null)
+            {
+                SlaveModLog.Write(
+                    "Cheat troop filter (build " + BuildStamp +
+                    ") NOT installed: target not found.");
+                return false;
+            }
+
+            _installed = true;
+            SlaveModLog.Write(
+                "Cheat troop filter (build " + BuildStamp +
+                ") installed on " + _target);
+            return true;
+        }
+
+        private static MethodBase TargetMethod()
+        {
+            return _target;
+        }
+
+        // استدعاء اختياري من SubModule.cs (للتوافق) — يكتشف إن كان
+        // PatchAll قد سبقه فلا يثبّت مرتين.
         internal static bool Install(Harmony harmony)
         {
             try
             {
-                MethodInfo target = null;
-
-                foreach (string typeName in CandidateTypeNames)
+                if (_installed)
                 {
-                    Type candidateType = AccessTools.TypeByName(typeName);
+                    SlaveModLog.Write(
+                        "Cheat troop filter (build " + BuildStamp +
+                        ") already active via PatchAll.");
+                    return true;
+                }
 
-                    if (candidateType == null)
-                        continue;
+                _target = ResolveTarget();
 
-                    target = AccessTools.Method(
-                        candidateType,
-                        TargetMethodName);
-
-                    if (target != null)
-                        break;
+                if (_target == null)
+                {
+                    SlaveModLog.Write(
+                        "Cheat troop filter (build " + BuildStamp +
+                        ") NOT installed: target not found.");
+                    return false;
                 }
 
                 MethodInfo postfix = AccessTools.Method(
                     typeof(CheatPartyTroopFilterPatch),
                     nameof(Postfix));
 
-                if (target == null || postfix == null)
+                if (postfix == null)
                 {
                     SlaveModLog.Write(
-                        "Cheat troop filter not installed: target not found.");
+                        "Cheat troop filter (build " + BuildStamp +
+                        ") NOT installed: postfix not found.");
                     return false;
                 }
 
                 harmony.Patch(
-                    target,
+                    _target,
                     null,
                     new HarmonyMethod(postfix));
 
+                _installed = true;
                 SlaveModLog.Write(
-                    "Cheat troop filter installed on " + target);
+                    "Cheat troop filter (build " + BuildStamp +
+                    ") installed on " + _target);
                 return true;
             }
             catch (Exception exception)
@@ -67,6 +109,26 @@ namespace SlaveSystemPlus
                     exception);
                 return false;
             }
+        }
+
+        private static MethodBase ResolveTarget()
+        {
+            foreach (string typeName in CandidateTypeNames)
+            {
+                Type candidateType = AccessTools.TypeByName(typeName);
+
+                if (candidateType == null)
+                    continue;
+
+                MethodInfo target = AccessTools.Method(
+                    candidateType,
+                    TargetMethodName);
+
+                if (target != null)
+                    return target;
+            }
+
+            return null;
         }
 
         private static void Postfix(ref TroopRoster __result)
