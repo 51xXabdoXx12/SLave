@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Reflection;
 using System.Text;
@@ -15,6 +15,13 @@ namespace SlaveSystemPlus
         private static string _path;
         private static bool _started;
         private static bool _enabled;
+
+        // رسائل الإقلاع (قبل تفعيل اللوق من MCM) تُخزَّن هنا وتُفرَّغ
+        // لحظة التفعيل، حتى لا تضيع حالة تثبيت الفلاتر مثلاً.
+        private static readonly System.Collections.Generic.List<string>
+            EarlyBuffer =
+                new System.Collections.Generic.List<string>();
+        private const int EarlyBufferCapacity = 200;
 
         internal static string LogPath
         {
@@ -52,6 +59,7 @@ namespace SlaveSystemPlus
                 Write("===== SlaveSystemPlus diagnostic session started =====");
                 Write("Log file: " + LogPath);
                 Write("Detailed diagnostic logging enabled from MCM.");
+                FlushEarlyBuffer();
             }
             else
             {
@@ -77,7 +85,10 @@ namespace SlaveSystemPlus
         internal static void Write(string message)
         {
             if (!_enabled)
+            {
+                BufferEarly(message);
                 return;
+            }
 
             try
             {
@@ -98,6 +109,48 @@ namespace SlaveSystemPlus
             catch
             {
                 // Never allow disk/logging errors to change game behavior.
+            }
+        }
+
+        private static void BufferEarly(string message)
+        {
+            try
+            {
+                lock (Sync)
+                {
+                    if (EarlyBuffer.Count >= EarlyBufferCapacity)
+                        EarlyBuffer.RemoveAt(0);
+
+                    EarlyBuffer.Add(message);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private static void FlushEarlyBuffer()
+        {
+            try
+            {
+                System.Collections.Generic.List<string> pending;
+
+                lock (Sync)
+                {
+                    if (EarlyBuffer.Count == 0)
+                        return;
+
+                    pending =
+                        new System.Collections.Generic.List<string>(
+                            EarlyBuffer);
+                    EarlyBuffer.Clear();
+                }
+
+                foreach (string line in pending)
+                    Write("[early] " + line);
+            }
+            catch
+            {
             }
         }
 

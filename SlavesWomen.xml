@@ -12,11 +12,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_empire" />
@@ -41,11 +41,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_empire" />
@@ -70,11 +70,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_empire" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="empire" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -96,11 +96,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_vlandia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="vlandia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_vlandia" />
@@ -125,11 +125,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_vlandia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="vlandia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_vlandia" />
@@ -154,11 +154,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_vlandia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="vlandia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -180,11 +180,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_sturgia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="sturgia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_sturgia" />
@@ -209,11 +209,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_sturgia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="sturgia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_sturgia" />
@@ -238,11 +238,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_sturgia" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="sturgia" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -264,11 +264,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_battania" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="battania" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_battania" />
@@ -293,11 +293,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_battania" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="battania" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_battania" />
@@ -322,11 +322,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_battania" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="battania" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -348,11 +348,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_aserai" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="aserai" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_aserai" />
@@ -377,11 +377,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_aserai" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="aserai" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_aserai" />
@@ -406,11 +406,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_aserai" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="aserai" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -432,11 +432,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_khuzait" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="khuzait" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t2_khuzait" />
@@ -461,11 +461,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_khuzait" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="khuzait" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_women_t3_khuzait" />
@@ -490,11 +490,11 @@
     <face>
       <face_key_template value="BodyProperty.townswoman_khuzait" />
       <hair_tags>
-        <hair_tag name="Bobbed" />
-        <hair_tag name="RestingOnShoulders" />
-        <hair_tag name="ShoulderLengthTied" />
-        <hair_tag name="AboveShoulderLength" />
+        <hair_tag name="khuzait" />
       </hair_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
