@@ -9158,6 +9158,74 @@ namespace SlaveSystemPlus
                 total,
                 (long)int.MaxValue);
         }
+        /// <summary>
+        /// فئة وحدة العبيد من معرّفها: رجال / نساء / أطفال.
+        /// أي شخصية غير معروفة تُعامل معاملة الرجال (نسبة 100%).
+        /// </summary>
+        private static SlaveTroopCategory GetSlaveTroopCategory(
+            CharacterObject character)
+        {
+            if (IsBasicSlaveTroopShape(character))
+            {
+                string id = character.StringId;
+
+                if (id.StartsWith(
+                        ChildrenSlaveTroopPrefix,
+                        StringComparison.Ordinal))
+                {
+                    return SlaveTroopCategory.Children;
+                }
+
+                if (id.StartsWith(
+                        WomenSlaveTroopPrefix,
+                        StringComparison.Ordinal))
+                {
+                    return SlaveTroopCategory.Women;
+                }
+
+                if (id.StartsWith(
+                        FallbackSlaveTroopPrefix,
+                        StringComparison.Ordinal))
+                {
+                    string rest = id.Substring(
+                        FallbackSlaveTroopPrefix.Length);
+
+                    if (rest.StartsWith(
+                            "children",
+                            StringComparison.Ordinal))
+                    {
+                        return SlaveTroopCategory.Children;
+                    }
+
+                    if (rest.StartsWith(
+                            "women",
+                            StringComparison.Ordinal))
+                    {
+                        return SlaveTroopCategory.Women;
+                    }
+                }
+            }
+
+            return SlaveTroopCategory.Men;
+        }
+
+        /// <summary>
+        /// نسبة السعر حسب الفئة: النساء 75% والأطفال 50% من سعر الرجال.
+        /// </summary>
+        private static int GetSlaveCategoryPricePercent(
+            CharacterObject character)
+        {
+            switch (GetSlaveTroopCategory(character))
+            {
+                case SlaveTroopCategory.Women:
+                    return 75;
+                case SlaveTroopCategory.Children:
+                    return 50;
+                default:
+                    return 100;
+            }
+        }
+
         private int GetMarketValue(CharacterObject character)
         {
             long price = 250L;
@@ -9207,6 +9275,15 @@ namespace SlaveSystemPlus
                         }
                     }
                 }
+            }
+
+            // سعر مختلف لكل فئة: النساء 75% والأطفال 50% من الرجال.
+            int categoryPercent =
+                GetSlaveCategoryPricePercent(character);
+
+            if (categoryPercent != 100)
+            {
+                price = price * categoryPercent / 100L;
             }
 
             return (int)Math.Min(
