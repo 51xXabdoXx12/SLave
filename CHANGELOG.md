@@ -1,49 +1,73 @@
 # Changelog
 
-## v1.1 — Slave System Plus content update (2026-12-17)
+## v1.1 — Slave System Plus: New Units, Rank Dialogues & Stability Update
 
-Delivered across PRs #1–#6 (all merged into `main`).
+### New slave units (57 total)
+- **Men** (`SlavesVan.xml`): one slave troop per culture, keeping their natural
+  vanilla upgrade chains — you recruit a slave and upgrade him through the
+  regular tree.
+- **Women** (`SlavesWomen.xml`): 6 cultures × 3 tiers, fully self-contained tree
+  per culture: *Slave Woman* → *Freedwoman* → *Woman-at-Arms*.
+- **Children** (`SlavesChildren.xml`): 6 cultures × 3 tiers, self-contained tree:
+  *Slave Child* → *Slave Youth* → *Fledgling*.
+- **Cultureless fallback trio** (`SlavesFallback.xml`): for any culture without
+  dedicated units — *Slave* / *Slave Woman* / *Slave Child* → *Skilled …* →
+  *Veteran …* (3 tiers each, English names, no culture words).
+- **Nord pack** (`slaveenord/Slavenord.xml`): extra women and children tiers for
+  the Nord faction.
+- All units are ordinary troops (not heroes) with proper stats, equipment and
+  upgrade targets (41 upgrade chains total).
 
-### New content
-- **57 new slave units** (NPCCharacters, ordinary troops — not heroes):
-  - `SlavesVan.xml` — men per culture, keeping their natural vanilla upgrade chains.
-  - `SlavesWomen.xml` — 6 cultures x 3 tiers, self-contained tree per culture
-    ("Slave Woman" -> "Freedwoman" -> "Woman-at-Arms").
-  - `SlavesChildren.xml` — 6 cultures x 3 tiers, self-contained tree
-    ("Slave Child" -> "Slave Youth" -> "Fledgling").
-  - `SlavesFallback.xml` — cultureless fallback trio (men/women/children,
-    3 tiers each): "Slave" / "Slave Woman" / "Slave Child" -> "Skilled ..." -> "Veteran ...".
-  - `slaveenord/Slavenord.xml` — Nord extras (3 women + 3 children tiers).
-- **Rank-based lord dialogues**: rank from the lord's actual position
-  (Ruler / Royal Family / Clan Leader / Regular Lord) — never clan tier.
-  Persuasion chance and relation penalties scale with rank; recruitment
-  rewards (renown/influence) scale with rank.
-- **Slave market**: women and children now appear in the slave trader
-  alongside men (restock every 7 days, 2-10 per category).
+### Slave market
+- The slave trader now offers **all three categories** — men, women and children
+  (previously men only).
+- Restocks every 7 days (configurable), 2–10 units per category, priced from the
+  unit's real combat value.
+
+### Rank-based lord dialogues
+- Lords now react to slave recruitment **by their actual rank** — Ruler, Royal
+  Family, Clan Leader or Regular Lord — never by clan tier or wealth.
+- Persuasion success rate scales with rank (×0.70 → ×1.00) and lord personality.
+- Relation penalties and recruitment rewards (renown/influence) scale with rank:
+  kings give the biggest rewards but are hardest to persuade.
+
+### Appearance (official vanilla IDs)
+- **Women**: `BodyProperty.townswoman_{culture}` (confirmed for all 6 cultures),
+  vanilla-style `hair_tags` (culture name) with a `Cleanface` tattoo.
+- **Children**: explicit `BodyProperties` / `BodyPropertiesMax` with dynamic age
+  **8.5–12** (proper child-sized bodies) and real 128-hex face keys taken from
+  actual child characters, plus culture hair/beard tags and `Cleanface` tattoo.
+  No template lookup at all — zero native crash risk.
+- **Fallback trio**: `Culture.neutral_culture` + empire pools — the same pattern
+  vanilla uses for neutral-culture troops (e.g. `company_of_trouble_character`),
+  proven safe in party screens.
 
 ### Fixes
-- **Cheat troop list**: `ssp_slave_*` troops are hidden from the cheat
-  spawn list (patch on `TaleWorlds.CampaignSystem.Party.PartyScreenManager.
-  GetRosterWithAllGameTroops`, installed at SubModule load, failure-safe).
-- **Party screen crash**: removed unconfirmed child body pools that crashed
-  native face/mesh rendering; all face templates now use only pools proven
-  in vanilla game data.
-- **Appearance (official vanilla IDs)**:
-  - Women: `BodyProperty.townswoman_{culture}` (confirmed for all 6 cultures)
-    + vanilla-style `hair_tags` (culture name) with a `Cleanface` tattoo.
-  - Children: `BodyProperty.townsman_{culture}` + `age="10"` (the game has
-    no child body pools — even child templates use adult pools).
-  - Fallback trio: `Culture.neutral_culture` + empire pools (same as vanilla
-    `company_of_trouble_character` — proven safe in party screens).
-- **Early boot logging**: SlaveModLog buffers boot messages until MCM
-  logging is enabled, then flushes them with an `[early]` prefix — filter
-  install status is now visible in `SlaveSystemPlus_Debug.log`.
+- **Party screen crash (native)**: removed unconfirmed child body pools that
+  crashed the game's face/mesh renderer when opening party screens. Every face
+  template now uses only pools and patterns proven in vanilla game data.
+- **Adult-sized children**: troops ignore the NPC `age` attribute — body age
+  comes from the rolled `BodyProperties` (that is why broken templates render as
+  babies: age 0). Children now roll explicit young ages instead of adult pools.
+- **Cheat troop list**: `ssp_slave_*` troops are hidden from the cheat spawn list
+  (patch on `TaleWorlds.CampaignSystem.Party.PartyScreenManager.
+  GetRosterWithAllGameTroops`). The filter now **installs itself via
+  `Harmony.PatchAll`**, so it keeps working even if the build project compiles a
+  stale `SubModule.cs`. Failure-safe: any error is logged and never breaks the
+  party screen.
+
+### Diagnostics
+- **Build stamp** (`2026-12-18a`) logged from three source files — the debug log
+  now proves exactly which sources were compiled.
+- **Early boot log buffer**: boot messages (filter install status, patch steps)
+  are buffered until MCM diagnostic logging is enabled, then flushed with an
+  `[early]` prefix into `Modules/SlaveSystemPlus/SlaveSystemPlus_Debug.log`.
 
 ### In-game test checklist
 - [ ] Cheat troop list shows no `ssp_slave_*` entries.
 - [ ] Opening a party screen (own party, transfer, cheat spawn) does not crash.
-- [ ] Women units show proper faces and culture hair (not default bodies).
-- [ ] Child units render young/small.
+- [ ] Women show proper faces and culture hair (not default bodies).
+- [ ] Child units render small/young.
 - [ ] Slave trader offers men, women and children.
-- [ ] `SlaveSystemPlus_Debug.log` contains
-      `[early] Cheat troop filter installed on ...` on game start.
+- [ ] `SlaveSystemPlus_Debug.log` contains the build stamp and
+      `Cheat troop filter ... installed on ...` on game start.
