@@ -10,7 +10,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_empire" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <hair_tags>
+        <hair_tag name="empire" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="empire" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_empire" />
@@ -33,7 +43,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_empire" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <hair_tags>
+        <hair_tag name="empire" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="empire" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_empire" />
@@ -56,7 +76,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_empire" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <hair_tags>
+        <hair_tag name="empire" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="empire" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -76,7 +106,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_vlandia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <hair_tags>
+        <hair_tag name="vlandia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="vlandia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_vlandia" />
@@ -99,7 +139,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_vlandia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <hair_tags>
+        <hair_tag name="vlandia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="vlandia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_vlandia" />
@@ -122,7 +172,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_vlandia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <hair_tags>
+        <hair_tag name="vlandia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="vlandia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -142,7 +202,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_sturgia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <hair_tags>
+        <hair_tag name="sturgia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="sturgia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_sturgia" />
@@ -165,7 +235,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_sturgia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <hair_tags>
+        <hair_tag name="sturgia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="sturgia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_sturgia" />
@@ -188,7 +268,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_sturgia" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <hair_tags>
+        <hair_tag name="sturgia" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="sturgia" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -208,7 +298,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_battania" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <hair_tags>
+        <hair_tag name="battania" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="battania" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_battania" />
@@ -231,7 +331,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_battania" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <hair_tags>
+        <hair_tag name="battania" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="battania" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_battania" />
@@ -254,7 +364,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_battania" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <hair_tags>
+        <hair_tag name="battania" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="battania" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -274,7 +394,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_aserai" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <hair_tags>
+        <hair_tag name="aserai" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="aserai" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_aserai" />
@@ -297,7 +427,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_aserai" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <hair_tags>
+        <hair_tag name="aserai" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="aserai" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_aserai" />
@@ -320,7 +460,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_aserai" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <hair_tags>
+        <hair_tag name="aserai" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="aserai" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
@@ -340,7 +490,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_khuzait" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00000C04C00010437C926B628456A5677577866254C69643C4B647398C95A0370047960304A7497300000000000000000000000000000000000000003A847002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="000500000000100F79B3595A684A88BBA35E866295A0967774414A498C8336860089760308A7B7A5000000000000000000000000000000000000000004B0C2003" />
+      <hair_tags>
+        <hair_tag name="khuzait" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="khuzait" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t2_khuzait" />
@@ -363,7 +523,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_khuzait" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="00020C08C00030427C7664876753888A7577866254C69643C4B647398C95A0370077760307A7497300000000000000000000000000000000000000003AF47002" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0B800020467CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B647002" />
+      <hair_tags>
+        <hair_tag name="khuzait" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="khuzait" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <upgrade_targets>
       <upgrade_target id="NPCCharacter.ssp_slave_children_t3_khuzait" />
@@ -386,7 +556,17 @@
                 occupation="Soldier"
                 age="10">
     <face>
-      <face_key_template value="BodyProperty.townsman_khuzait" />
+      <BodyProperties version="4" age="8.5" weight="0.45" build="0.45" key="0000000000001005797A2785686678B9A35E866295A0967774414A498C8336860047760304A7B7A500000000000000000000000000000000000000003C942003" />
+      <BodyPropertiesMax version="4" age="12" weight="0.55" build="0.55" key="00000C0D000030017CA76B498AF7A5AC7577866254C69643C4B647398C95A03700A796030AA7497300000000000000000000000000000000000000003B644003" />
+      <hair_tags>
+        <hair_tag name="khuzait" />
+      </hair_tags>
+      <beard_tags>
+        <beard_tag name="khuzait" />
+      </beard_tags>
+      <tattoo_tags>
+        <tattoo_tag name="Cleanface" />
+      </tattoo_tags>
     </face>
     <Equipments>
       <EquipmentRoster civilian="false">
